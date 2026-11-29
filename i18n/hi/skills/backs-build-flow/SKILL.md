@@ -58,10 +58,16 @@ amendment है; immutable identity/priority conflict predecessor को बच
 successor बनाता है। Claimed surface, title/severity, explicit confidence, cause या
 adjudication में बदलाव चुपचाप retain न करें; omitted legacy optional fields compatible हैं।
 
-Adoption में [absorb](../absorb/SKILL.md) capability mapping और native integration
-का owner है। [rea-investigation](../rea-investigation/SKILL.md) जरूरत पर discovery
-या verification evidence देता है; वह caller को लौटता है, Absorb को फिर शुरू नहीं करता।
-सामान्य source कार्य में सीधे source और tests उपयोग करें।
+किसी native या adopted MCP, SDK, skill, program, harness, agent, bot या model extension
+को implement करने से पहले इसी task packet में एकमात्र canonical
+[extension alignment contract](../absorb/references/extension-contract.md)
+भरें। Native कार्य prior-art discovery में गए बिना reference को सीधे उपयोग करता है।
+Adoption में [absorb](../absorb/SKILL.md) capability mapping और native integration का
+owner है और re-engineering spec step से उसी reference तक पहुँचता है। Contract दूसरा
+workflow, registry या ledger नहीं जोड़ता।
+[rea-investigation](../rea-investigation/SKILL.md) जरूरत पर discovery या verification
+evidence देता है; वह caller को लौटता है, Absorb को फिर शुरू नहीं करता। सामान्य source
+कार्य में सीधे source और tests उपयोग करें।
 
 ## सीमाबद्ध RED → GREEN loop चलाएँ
 

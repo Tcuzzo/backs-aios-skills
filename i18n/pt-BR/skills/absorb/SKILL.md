@@ -66,7 +66,11 @@ gastam o mesmo orçamento. Fase ou trabalhador novo não o reinicia. Respeite
    está cortando (registrado alto, nunca em silêncio), e um teste de contrato que
    falha por capacidade, afirmando um efeito colateral real — um arquivo, uma linha
    no banco, saída de verdade. Mocke só o transporte de uma API externa paga, nunca
-   a lógica.
+   a lógica. Para uma extensão MCP, SDK, skill, programa, harness, agente, bot ou
+   modelo, preencha o
+   [contrato de alinhamento compartilhado](references/extension-contract.md). Ele é
+   um pacote transitório de design e aceitação, não outro registro, runtime ou livro
+   de estado; cada campo aponta para o responsável existente que o consome.
 6. **Integração nativa.** Aplique [red-first](../red-first/SKILL.md): observe
    falha real e sele o contrato antes da correção mínima na costura responsável.
    Preserve intacto o test original. Delimite comandos reais de lint, tipos e tests

@@ -66,7 +66,11 @@ Beachte `task_mode`: Review oder Diagnose autorisieren keine nativen Änderungen
    wegwirfst (laut festgehalten, nie still), und pro Fähigkeit ein fehlschlagender
    Contract-Test, der einen echten Nebeneffekt prüft — eine Datei, eine
    Datenbankzeile, echte Ausgabe. Mocke höchstens den Transport einer bezahlten
-   externen API, nie die Logik.
+   externen API, nie die Logik. Fülle für eine MCP-, SDK-, Skill-, Programm-,
+   Harness-, Agent-, Bot- oder Modell-Erweiterung den gemeinsamen
+   [Erweiterungs-Ausrichtungsvertrag](references/extension-contract.md) aus. Er ist
+   ein vorübergehendes Design- und Abnahmepaket, keine zweite Registry, Runtime oder
+   Zustandsablage; jedes Feld verweist auf den vorhandenen zuständigen Owner.
 6. **Native Integration.** Wende [red-first](../red-first/SKILL.md) an: Beobachte
    echten Fehler und versiegle den Vertrag vor dem minimalen Fix an der zuständigen
    Schnittstelle. Bewahre die ursprüngliche Testdatei. Begrenze echte Lint-/Typ-/
