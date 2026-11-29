@@ -320,7 +320,8 @@ def parse_lane(text: str) -> list[dict]:
             "surface": fields.get("surface", ""), "evidence": fields.get("evidence", ""),
             "root_cause": fields.get("root cause", ""),
             "surface_explicit": bool(_norm(fields.get("surface"))),
-            "root_cause_explicit": "root cause" in fields,
+            # A blank legacy line is omission, not a request to erase a known cause.
+            "root_cause_explicit": bool(_norm(fields.get("root cause"))),
             # A positive finding has nothing to fix; it still needs its evidence.
             "fix_seam": fields.get("fix seam", "") or ("none (adjudicated not a bug)" if adjudicated else ""),
             "proof": fields.get("proof of done", "") or ("re-run the evidence command" if adjudicated else ""),
@@ -397,7 +398,12 @@ def cmd_import_lane(a: argparse.Namespace) -> int:
                         f"{', '.join(immutable_changed)}; preserve this finding and add a linked successor ID."
                     )
                 if adjudication_changed:
-                    if f["adjudicated"]:
+                    if e["status"] in TERMINAL:
+                        lines.append(
+                            f"refused {f['id']}: the ledger is terminal {e['status']}; "
+                            "preserve it and add a linked successor finding."
+                        )
+                    elif f["adjudicated"]:
                         lines.append(
                             f"refused {f['id']}: the lane is {ADJUDICATED} but the ledger is {e['status']}; "
                             f"use `ledger.py status {f['id']} {ADJUDICATED} --by <you> --evidence <evidence>`."
@@ -439,12 +445,32 @@ def cmd_import_lane(a: argparse.Namespace) -> int:
 
 
 def cmd_amend(a: argparse.Namespace) -> int:
-    rc = _write(a.path, {"kind": "amend", "id": a.id, "by": a.by, "evidence": a.evidence,
-                         "root_cause": a.root_cause, "fix_seam": a.fix_seam,
-                         "proof": a.proof, "note": a.note})
-    if rc == 0:
-        print(f"{a.id}: amended")
-    return rc
+    event = {"kind": "amend", "id": a.id, "by": a.by, "evidence": a.evidence,
+             "root_cause": a.root_cause, "fix_seam": a.fix_seam,
+             "proof": a.proof, "note": a.note}
+    events = read_events(a.path)
+    entries, problems = fold(events)
+    current = entries.get(a.id, {})
+    submitted = {field: _norm(event.get(field)) for field in AMENDABLE if _norm(event.get(field))}
+    same_current = bool(submitted) and all(_norm(current.get(field)) == value
+                                           for field, value in submitted.items())
+    matching_event = any(
+        ev.get("kind") == "amend" and ev.get("id") == a.id
+        and _norm(ev.get("by")) == _norm(a.by) and _norm(ev.get("note")) == _norm(a.note)
+        and all(_norm(ev.get(field)) == _norm(event.get(field)) for field in AMENDABLE)
+        for ev in events
+    )
+    validation_entries, _ = fold(events)
+    reason = apply(validation_entries, dict(event))
+    if reason:
+        print(f"refused: {reason}", file=sys.stderr)
+        return 1
+    if not problems and same_current and matching_event:
+        print(f"{a.id}: amendment unchanged")
+        return 0
+    append(a.path, event)
+    print(f"{a.id}: amended")
+    return 0
 
 
 def cmd_status(a: argparse.Namespace) -> int:
