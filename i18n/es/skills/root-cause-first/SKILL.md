@@ -27,11 +27,17 @@ Dos leyes gobiernan todo lo de abajo:
 
 1. **Lee el error.** Enuncia el síntoma en una frase precisa. Lee el mensaje
    real, no lo que esperas que diga. Nombra el radio de impacto: ¿qué depende de
-   la cosa que sospechas?
+   la cosa que sospechas? Aplica este método a cada defecto concreto o afirmación
+   disputada. Conserva su ID estable y registra productor y consumidor reales,
+   localizador de evidencia, responsable y siguiente chequeo discriminante. Una
+   causa desconocida solo es una entrada honesta si nombra la observación faltante
+   y la siguiente sonda.
 2. **Reproduce.** Haz que el fallo ocurra a demanda — en vivo, o en un test que
-   falla. **Tómale el tiempo.** Un "fallo" que vuelve en milisegundos cuando el
-   trabajo real toma segundos es una excepción tragada temprano, no trabajo real
-   fallando. La brecha de tiempos es en sí misma una pista.
+   falla. Una repetición capturada o sonda decisiva aislada puede demostrar el
+   comportamiento de fuente si el vivo no está disponible; deja abierta por separado
+   la aceptación en vivo. **Mide el tiempo, pero no diagnostiques solo con él.**
+   Un fallo rápido puede ser validación, caché, rechazo, retorno temprano o una
+   excepción tragada.
 3. **Revisa los cambios recientes.** Haz diff de lo que cambió desde la última
    vez que funcionó — código, config, entorno, dependencias. Si la historia es
    larga, biséctala.
@@ -44,7 +50,9 @@ Dos leyes gobiernan todo lo de abajo:
    por frontera, hasta llegar a la fuente. Arregla la fuente, nunca el síntoma.
 6. **Causa raíz por hipótesis.** Forma una hipótesis falsable. Encuentra LA sonda
    decisiva que la separa de las alternativas, y corre solo esa. No dispares el
-   pipeline entero "a ver qué pasa".
+   pipeline entero "a ver qué pasa". Registra predicado, resultado, revisión o
+   identidad de despliegue y digest de evidencia. No asignes la causa sin evidencia
+   en el límite entre productor y consumidor.
 7. **Arregla con cirugía, en el seam correcto.** El cambio más pequeño que
    resuelve la causa raíz. Prefiere la única fuente compartida (un normalizador,
    un runner) antes que editar N puntos de llamada. Donde se pueda, haz el fix
@@ -82,8 +90,10 @@ siembra el RNG, congela la red). Un loop determinista de dos segundos es un
 superpoder.
 
 Para bugs intermitentes, persigue una tasa de reproducción más alta, no una
-reproducción limpia: repite el disparador 100 veces, agrega estrés, estrecha las
-ventanas de tiempo. Un fallo intermitente al 50% se puede depurar; uno al 1%, no.
+reproducción limpia. Elige una muestra acotada según tasa observada, costo de la
+sonda e impacto; registra semilla, límite, intentos ejecutados, fallos y tiempo.
+Agrega estrés o estrecha ventanas solo dentro de ese presupuesto. Una muestra
+limpia prueba esa muestra, no que el fallo intermitente sea imposible.
 
 Si de verdad no puedes construir un loop, para y dilo. Lista lo que intentaste y
 pídele a tu humano acceso, un artefacto capturado o instrumentación temporal. No

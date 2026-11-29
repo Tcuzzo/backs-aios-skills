@@ -27,11 +27,15 @@ Duas leis governam tudo abaixo:
 
 1. **Leia o erro.** Declare o sintoma em uma frase precisa. Leia a mensagem
    real, não a que você espera que ela diga. Nomeie o raio de explosão: o que
-   depende da coisa que você suspeita?
+   depende da coisa que você suspeita? Aplique este método a cada defeito concreto
+   ou afirmação contestada. Preserve o ID estável e registre produtor e consumidor
+   reais, localizador da evidência, responsável e próximo check discriminante. Uma
+   causa desconhecida só é entrada honesta se nomear a observação ausente e a próxima sonda.
 2. **Reproduza.** Faça a falha acontecer sob demanda — ao vivo, ou num teste
-   que falha. **Cronometre.** Uma "falha" que volta em milissegundos quando o
-   trabalho real leva segundos é uma exceção engolida cedo, não trabalho real
-   falhando. A diferença de tempo é, por si, uma pista.
+   que falha. Um replay capturado ou sonda decisiva isolada pode provar comportamento
+   de fonte quando o vivo estiver indisponível; mantenha a aceitação ao vivo aberta
+   separadamente. **Cronometre, mas não diagnostique só pelo tempo.** Falha rápida
+   pode ser validação, cache, recusa, retorno antecipado ou exceção engolida.
 3. **Cheque as mudanças recentes.** Faça o diff do que mudou desde a última
    vez que funcionou — código, config, ambiente, dependências. Se o histórico
    é longo, bissecte.
@@ -45,7 +49,9 @@ Duas leis governam tudo abaixo:
    nunca o sintoma.
 6. **Cause-raiz por hipótese.** Forme uma hipótese falsificável. Ache a ÚNICA
    sonda decisiva que a separa das alternativas, e rode só ela. Não dispare o
-   pipeline inteiro "pra ver o que acontece".
+   pipeline inteiro "pra ver o que acontece". Registre predicado, resultado,
+   revisão ou identidade de deployment e digest da evidência. Só atribua a causa
+   com evidência na fronteira produtor/consumidor.
 7. **Conserte cirurgicamente, na costura certa.** A menor mudança que resolve
    a causa raiz. Prefira a fonte compartilhada única (um normalizador, um
    runner) a editar N pontos de chamada. Quando possível, faça o conserto
@@ -85,8 +91,10 @@ tempo, semeie o RNG, congele a rede). Um loop determinístico de dois segundos
 é um superpoder.
 
 Para bugs intermitentes, persiga uma taxa de reprodução maior, não uma repro
-limpa: rode o gatilho 100 vezes em loop, adicione stress, estreite as janelas
-de timing. Uma falha intermitente de 50% é debugável; uma de 1% não é.
+limpa. Escolha amostra limitada por taxa observada, custo da sonda e impacto;
+registre seed, limite, tentativas executadas, falhas e tempo. Adicione stress ou
+estreite janelas só dentro desse orçamento. Amostra limpa prova apenas essa amostra,
+não que a falha intermitente seja impossível.
 
 Se você realmente não consegue construir um loop, pare e diga isso. Liste o
 que tentou e peça ao seu humano acesso, um artefato capturado ou

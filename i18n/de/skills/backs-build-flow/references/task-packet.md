@@ -23,11 +23,28 @@ mission:
   inner_round_limit: declared before the current episode
   resources_remaining: measured tokens/cost/calls or explicitly unavailable
 skills: relevant body/source, purpose, evidence to return, exit condition
+findings:
+  - finding_id: stabile Identität über Wiederholungen, Worker und Textänderungen
+    owner: aktueller Untersuchungs- oder Reparaturverantwortlicher
+    symptom: beobachtetes Verhalten, nicht seine Erklärung
+    producer_consumer: tatsächlich untersuchte Grenze
+    acceptance_surface: Quell-Fixture | installierte Laufzeit | Operator-Pfad
+    revision_or_deployment: genaue Identität, für die die Beobachtung gilt
+    evidence: Fundstelle und Digest für das behauptete Prädikat
+    root_cause: bewiesene Ursache oder unbekannt plus fehlende Beobachtung und nächste unterscheidende Probe
+    next_check: konkretes Prädikat, Kommando oder Live-Handlung
+    predecessor: frühere terminale Fund-ID, falls Konflikt einen verknüpften Nachfolger erfordert
 evidence:
   red: failing behavior command, revision, output, sealed file hash
   green: scoped lint/type/test commands, revision, results
   quality: measured gauntlet evidence and remaining gates
   delivery: actual artifact/runtime/revision verification
+outcomes:
+  source: pending | satisfied | failed | unavailable
+  review: pending | satisfied | failed | unavailable
+  published: pending | satisfied | failed | unavailable
+  installed: pending | satisfied | failed | unavailable
+  live_acceptance: pending | satisfied | failed | unavailable
 unknowns: decision-relevant gaps and unavailable tooling
 next_action: concrete action and owner
 ```

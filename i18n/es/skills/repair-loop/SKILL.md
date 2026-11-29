@@ -21,6 +21,11 @@ cambió. Una invocación directa establece contexto faltante una vez. Carga el p
 de invariantes y puertas de comprensión requeridas si faltan; usa wayfinder solo
 para una ruta sin resolver. Un hallazgo de reparación no reinicia el play externo.
 
+Pasa cada hallazgo material por [root-cause-first](../root-cause-first/SKILL.md)
+una vez dentro de la misma tarea y presupuesto. Conserva ID estable, evidencia,
+responsable, superficie de aceptación, revisión/despliegue y siguiente chequeo;
+los reintentos reutilizan ese hallazgo en lugar de crear otro registro.
+
 [bounded-loops](../bounded-loops/SKILL.md) controla plazo compartido y cupos restantes
 de intentos/rondas. Conserva `mission_id`, `task_mode`, `base_sha` fijado y
 `candidate_sha` actual durante reproducciones, ediciones, herramientas, modelos,
@@ -32,12 +37,16 @@ diagnosticar devuelve evidencia sin editar ni promover; construir requiere ese a
 1. **Fundamenta la ruta afectada.** Comprueba reglas, código actual del proyecto,
    contratos de llamadas y comprobaciones existentes. Reutiliza evidencia vigente
    y pertinente sin repetir una auditoría de todo el repo.
-2. **Reproduce sobre la verdad viva.** Ve el fallo tú mismo, en la ruta real que
-   el humano usa — no una sonda proxy, no la palabra del reporte de bug. Sin
-   reproducción no hay fix.
+2. **Reproduce.** Ve el fallo en la ruta real del usuario. Una repetición capturada
+   o fixture acotada puede demostrar comportamiento de fuente si el vivo no está
+   disponible; la aceptación en vivo queda abierta. Sin reproducción evidenciada
+   no hay fix.
 3. **Test de contrato en rojo.** Escribe un test que falle capturando el defecto,
    y commitéalo antes del fix. Prueba que de verdad está en rojo. El fix lo pone
    en verde; el fix jamás edita el test. Ver [red-first](../red-first/SKILL.md).
+   Si el contrato cambia intencionalmente, conserva el sello RED histórico,
+   añade una fixture sucesora con nombre distinto y ejecuta el conjunto sucesor
+   instalado completo.
 4. **Arregla la CLASE en el seam** (la costura donde vive el defecto) — no un
    parche puntual por síntoma. La fórmula completa vive en
    [seam-engineering](../seam-engineering/SKILL.md).
@@ -66,7 +75,8 @@ diagnosticar devuelve evidencia sin editar ni promover; construir requiere ese a
    de módulos tocados al integrar, más chequeos obligatorios del proyecto; sigue
    la entrega autorizada. Comprueba comportamiento en la superficie real del humano
    (su UI o comando) y registra revisión exacta candidata/instalada. Tests locales
-   y evidencia estática original no establecen entrega en vivo. Cierra cada hallazgo
+   y evidencia estática original no establecen entrega en vivo. Un resultado de
+   fuente solamente nunca cierra la aceptación en vivo. Cierra cada hallazgo
    en esta costura o registra «no es un bug» con evidencia. «Arreglé el grande y
    aplacé el resto» nunca aterriza.
 

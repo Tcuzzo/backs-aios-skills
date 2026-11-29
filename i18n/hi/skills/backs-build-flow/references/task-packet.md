@@ -23,11 +23,28 @@ mission:
   inner_round_limit: declared before the current episode
   resources_remaining: measured tokens/cost/calls or explicitly unavailable
 skills: relevant body/source, purpose, evidence to return, exit condition
+findings:
+  - finding_id: retries, workers और prose changes में स्थिर identity
+    owner: current investigation या repair owner
+    symptom: देखा गया behavior, उसकी explanation नहीं
+    producer_consumer: investigation में trace हुई actual boundary
+    acceptance_surface: source fixture | installed runtime | operator path
+    revision_or_deployment: वह exact identity जिस पर observation लागू है
+    evidence: asserted predicate का locator और digest
+    root_cause: proven cause, या unknown के साथ missing observation और अगला discriminating probe
+    next_check: concrete predicate, command या live action
+    predecessor: conflict में linked successor चाहिए तो prior terminal finding ID
 evidence:
   red: failing behavior command, revision, output, sealed file hash
   green: scoped lint/type/test commands, revision, results
   quality: measured gauntlet evidence and remaining gates
   delivery: actual artifact/runtime/revision verification
+outcomes:
+  source: pending | satisfied | failed | unavailable
+  review: pending | satisfied | failed | unavailable
+  published: pending | satisfied | failed | unavailable
+  installed: pending | satisfied | failed | unavailable
+  live_acceptance: pending | satisfied | failed | unavailable
 unknowns: decision-relevant gaps and unavailable tooling
 next_action: concrete action and owner
 ```

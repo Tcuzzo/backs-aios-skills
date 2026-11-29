@@ -55,6 +55,15 @@ Spezialisten Zweck, erwarteten Beleg und Ausstiegskriterium; lies tiefere Refere
 bei Bedarf. Ein aktuelles Aufgabenpaket führt Verantwortung, Zustand und nächste
 Handlung ([Paket- und Übergabeformat](references/task-packet.md)). Keine doppelten Journale.
 
+Jeder konkrete Defekt oder strittige Anspruch behält dieselbe Fund-ID, den echten
+Produzenten/Konsumenten, Beleg, Verantwortlichen, Abnahmefläche, Revision/Deployment
+und nächsten Check. Wiederholungen und Routen nutzen diese ID. Beleg- oder
+Ursachenkorrekturen sind zurechenbare Ergänzungen; Konflikte bei unveränderlicher
+Identität/Priorität erzeugen einen verknüpften Nachfolger, der den Vorgänger bewahrt.
+Änderungen an behaupteter Abnahmefläche, Titel/Schweregrad, expliziter Konfidenz,
+Ursache oder Entscheidung dürfen nicht still übernommen werden; fehlende optionale
+Legacy-Felder bleiben kompatibel.
+
 Bei Übernahmen verantwortet [absorb](../absorb/SKILL.md) die Fähigkeitskarte und
 native Integration. [rea-investigation](../rea-investigation/SKILL.md) liefert bei
 Bedarf Entdeckungs- oder Verifikationsbelege und kehrt zum Aufrufer zurück, ohne
@@ -69,6 +78,9 @@ Unteragenten, Modellwechsel, Reparaturbefunde und Review-Runden verbrauchen dass
 1. **RED:** [red-first](../red-first/SKILL.md) weist vor dem Fix ein tatsächlich
    scheiterndes Verhalten nach. Bewahre die versiegelte Datei und Baseline-Identität.
    Verwende bei Review oder Recherche den Belegvertrag, ohne Änderungen zu erfinden.
+   Bei absichtlicher Vertragsänderung bleibt das historische RED versiegelt; ergänze
+   ein getrennt benanntes Nachfolger-Fixture und führe den vollständigen installierten
+   Nachfolger-Satz aus.
 2. **Build:** Implementiere die kleinste vollständige Änderung an der zuständigen
    Schnittstelle; aktualisiere betroffene Verbraucher und Kompatibilitätsflächen.
    Bewahre fremde Arbeit.
@@ -87,7 +99,9 @@ Unteragenten, Modellwechsel, Reparaturbefunde und Review-Runden verbrauchen dass
    Hypothese oder Taktik. Sichere bei erschöpften Grenzen offene Arbeit; setze
    niemals das Budget zurück und senke niemals die Prüfanforderungen.
 
-Führe die vorgeschriebenen gemeinsamen Landungsprüfungen des Repositories aus,
+Ein Nur-Quelltext-Ergebnis schließt keine Live-Abnahme; halte Quell-, Review-,
+veröffentlichtes, installiertes und Live-Ergebnis getrennt. Führe die vorgeschriebenen
+gemeinsamen Landungsprüfungen des Repositories aus,
 sobald der Kandidat feststeht. Melde die tatsächlichen Fähigkeiten dieses Hosts;
 erfinde keine Tools, Tests oder Reviews.
 

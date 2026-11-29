@@ -55,6 +55,15 @@ consulte les références approfondies à la demande. Un dossier actuel suit
 responsabilité, état et prochaine action ([format du dossier et de la relève](references/task-packet.md)).
 Évite les registres en double.
 
+Chaque défaut concret ou affirmation contestée conserve le même ID de constat,
+le vrai producteur/consommateur, la preuve, le responsable, la surface
+d'acceptation, la révision/le déploiement et le prochain contrôle. Reprises et
+routages réutilisent cet ID. Les corrections de preuve ou de cause sont des
+amendements attribués ; un conflit d'identité/priorité immuable crée un successeur
+lié qui préserve le prédécesseur. Ne conserve pas silencieusement un changement
+de surface déclarée, titre/gravité, confiance explicite, cause ou décision ;
+les champs optionnels historiques omis restent compatibles.
+
 Pour une adoption, [absorb](../absorb/SKILL.md) possède la carte des capacités et
 l'intégration native. [rea-investigation](../rea-investigation/SKILL.md) apporte
 les preuves de découverte ou de vérification pertinentes et retourne à son
@@ -71,6 +80,8 @@ revue consomment ce même quota.
 1. **RED :** [red-first](../red-first/SKILL.md) établit un vrai contrôle de comportement
    en échec avant la correction. Préserve son fichier scellé et son identité de
    référence. Pour une revue ou une recherche, utilise son contrat de preuve sans fabriquer de modifications.
+   Si le contrat change volontairement, garde le RED historique scellé, ajoute
+   un fixture successeur nommé séparément et exécute tout l'ensemble successeur installé.
 2. **Build :** réalise le plus petit changement complet à la frontière responsable ;
    actualise consommateurs et surfaces de compatibilité concernés. Préserve le travail sans rapport.
 3. **Lint et tests :** [sniper-testing](../sniper-testing/SKILL.md) déduit le périmètre
@@ -87,7 +98,9 @@ revue consomment ce même quota.
    ou tactique. Aux limites épuisées, sauvegarde le travail non résolu ; ne
    réinitialise jamais le budget et n'abaisse jamais les contrôles.
 
-Exécute les contrôles agrégés obligatoires du dépôt une fois le candidat stabilisé.
+Un résultat source seulement ne ferme pas l'acceptation live ; sépare les résultats
+source, revue, publié, installé et acceptation live. Exécute les contrôles agrégés
+obligatoires du dépôt une fois le candidat stabilisé.
 Rapporte les capacités réelles de cet hôte ; n'invente ni outil, ni test, ni revue.
 
 ## Achever le résultat demandé

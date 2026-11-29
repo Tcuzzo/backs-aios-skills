@@ -56,6 +56,14 @@ leia referências profundas sob demanda. Um único pacote atual acompanha
 responsabilidade, estado e próxima ação
 ([formato do pacote e handoff](references/task-packet.md)). Evite registros duplicados.
 
+Cada defeito concreto ou afirmação contestada preserva o mesmo ID do achado,
+produtor/consumidor real, evidência, responsável, superfície de aceitação,
+revisão/deployment e próximo check. Retries e rotas reutilizam esse ID. Correções
+de evidência ou causa são emendas atribuíveis; conflito de identidade/prioridade
+imutável cria sucessor vinculado que preserva o predecessor. Não retenha em
+silêncio mudanças de superfície alegada, título/severidade, confiança explícita,
+causa ou adjudicação; campos opcionais legados omitidos continuam compatíveis.
+
 Para adoção, [absorb](../absorb/SKILL.md) cuida do mapa de capacidades e da integração
 nativa. [rea-investigation](../rea-investigation/SKILL.md) fornece evidências de
 descoberta ou verificação quando pertinente; retorna ao chamador sem iniciar
@@ -72,6 +80,8 @@ consomem essa mesma cota.
    comportamento que falha antes da correção. Preserve o arquivo selado e a
    identidade da linha de base. Para revisão ou pesquisa, use o contrato de
    evidência sem fabricar edições.
+   Se o contrato mudar de propósito, mantenha o RED histórico selado, acrescente
+   fixture sucessora com nome separado e execute todo o conjunto sucessor instalado.
 2. **Construção:** implemente a menor mudança completa na costura responsável;
    atualize consumidores afetados e superfícies de compatibilidade. Preserve
    trabalho não relacionado.
@@ -89,7 +99,9 @@ consomem essa mesma cota.
    Ao esgotar limites, salve um checkpoint do trabalho pendente; nunca reinicie o
    orçamento nem reduza as verificações.
 
-Use os gates agregados de integração exigidos pelo repositório quando o candidato
+Resultado somente de fonte não fecha a aceitação ao vivo; separe resultados de
+fonte, revisão, publicação, instalação e aceitação ao vivo. Use os gates agregados
+de integração exigidos pelo repositório quando o candidato
 estabilizar. Relate as capacidades reais deste ambiente; não invente ferramentas,
 tests nem revisões.
 
