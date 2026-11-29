@@ -21,6 +21,11 @@ Invocação direta estabelece contexto ausente uma vez. Carregue piso de invaria
 e gates de entendimento obrigatórios se faltarem; use wayfinder apenas para rota
 não resolvida. Achado de reparo não reinicia o play externo.
 
+Passe cada achado material uma vez por
+[root-cause-first](../root-cause-first/SKILL.md), na mesma tarefa e orçamento.
+Preserve ID estável, evidência, responsável, superfície de aceitação,
+revisão/deployment e próximo check; retries reutilizam o mesmo achado.
+
 [bounded-loops](../bounded-loops/SKILL.md) cuida do prazo compartilhado e cotas
 restantes de tentativas/rodadas. Preserve `mission_id`, `task_mode`, `base_sha`
 fixado e `candidate_sha` atual por reprodução, edições, ferramentas, modelos,
@@ -32,13 +37,16 @@ devolvem evidências sem editar nem promover; construir exige esse escopo.
 1. **Fundamente o caminho afetado.** Confira regras, código atual do projeto,
    contratos de chamadas e verificações existentes. Reutilize evidências atuais
    e pertinentes sem repetir auditoria do repo inteiro.
-2. **Reproduza na verdade viva.** Veja a falha você mesmo, no caminho real
-   que o humano usa — não uma sonda proxy, não a palavra do bug report. Sem
-   reprodução, sem conserto.
+2. **Reproduza.** Veja a falha no caminho real do usuário. Replay capturado ou
+   fixture limitada pode provar comportamento de fonte se o vivo não estiver
+   disponível; a aceitação ao vivo fica aberta. Sem reprodução evidenciada,
+   sem conserto.
 3. **Teste de contrato vermelho.** Escreva um teste que falha capturando o
    defeito, e commite antes do conserto. Prove que está mesmo vermelho. O
    conserto o deixa verde; o conserto nunca edita o teste. Veja
    [red-first](../red-first/SKILL.md).
+   Se o contrato mudar de propósito, preserve o selo RED histórico, acrescente
+   fixture sucessora com nome separado e execute todo o conjunto sucessor instalado.
 4. **Conserte a CLASSE na costura** — não um remendo pontual por sintoma. A
    fórmula completa vive em [seam-engineering](../seam-engineering/SKILL.md).
 5. **Execute verificações focadas.** Use [sniper-testing](../sniper-testing/SKILL.md)
@@ -63,7 +71,8 @@ devolvem evidências sem editar nem promover; construir exige esse escopo.
    dos módulos tocados na integração, mais verificações obrigatórias do projeto;
    siga a entrega autorizada. Confira comportamento na superfície real do humano
    (UI ou comando usado) e registre revisão exata candidata/instalada. Tests locais
-   e evidência estática original não estabelecem entrega ao vivo. Feche cada achado
+   e evidência estática original não estabelecem entrega ao vivo. Resultado somente
+   de fonte nunca fecha a aceitação ao vivo. Feche cada achado
    na costura ou registre «não é bug» com evidência. «Corrigi o grande e adiei o resto»
    nunca aterrissa.
 

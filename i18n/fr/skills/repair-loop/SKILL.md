@@ -22,6 +22,11 @@ Charge socle invariant et understanding-gates requis s'ils ne sont pas disponibl
 utilise wayfinder seulement pour une route ouverte. Ne relance pas le play de
 build extérieur pour un constat de réparation.
 
+Fais passer chaque constat important une fois par
+[root-cause-first](../root-cause-first/SKILL.md), dans la même tâche et le même
+budget. Garde ID stable, preuve, responsable, surface d'acceptation,
+révision/déploiement et prochain contrôle ; les reprises réutilisent ce constat.
+
 [bounded-loops](../bounded-loops/SKILL.md) possède échéance partagée et essais/tours
 restants. Préserve `mission_id`, `task_mode`, `base_sha` épinglé et `candidate_sha`
 actuel à travers reproduction, éditions, outils, modèles, revues et relèves.
@@ -33,13 +38,17 @@ preuves sans édition ni promotion ; construire exige ce périmètre autorisé.
 1. **Ancrer le chemin touché.** Vérifie règles, sources actuelles du projet,
    contrats appelants et contrôles existants. Réutilise les preuves actuelles
    pertinentes au lieu de répéter l'audit du dépôt entier.
-2. **Reproduis sur la vérité live.** Vois l'échec toi-même, sur le vrai chemin
-   que l'humain utilise — pas une sonde proxy, pas la parole du rapport de bug.
-   Pas de reproduction, pas de fix.
+2. **Reproduis.** Observe l'échec sur la vraie route utilisateur. Un rejeu capturé
+   ou un fixture borné peut prouver le comportement source si le live est
+   indisponible ; l'acceptation live reste ouverte. Sans reproduction prouvée,
+   pas de correction.
 3. **Test de contrat rouge.** Écris un test en échec qui capture le défaut, et
    committe-le avant le fix. Prouve qu'il est vraiment rouge. Le fix le fait
    passer au vert ; le fix n'édite jamais le test. Voir
    [red-first](../red-first/SKILL.md).
+   Si le contrat change volontairement, préserve le sceau RED historique,
+   ajoute un fixture successeur nommé séparément et exécute tout l'ensemble
+   successeur installé.
 4. **Fixe la CLASSE à la couture** — pas un patch ponctuel par symptôme. La
    formule complète vit dans [seam-engineering](../seam-engineering/SKILL.md).
 5. **Exécuter les contrôles ciblés.** Avec [sniper-testing](../sniper-testing/SKILL.md),
@@ -66,7 +75,8 @@ preuves sans édition ni promotion ; construire exige ce périmètre autorisé.
    touchées à l'atterrissage, plus les contrôles projet requis, puis la procédure
    de livraison autorisée. Vérifie sur l'UI ou la commande réellement utilisée et
    note la révision exacte du candidat/installée. Tests locaux et preuves
-   statiques amont n'établissent pas une livraison réelle. Ferme chaque constat
+   statiques amont n'établissent pas une livraison réelle. Un résultat source
+   seulement ne ferme jamais l'acceptation live. Ferme chaque constat
    de cette frontière ou consigne un verdict explicite et étayé « pas un bug ».
    « Corrigé le gros, reporté le reste » n'atterrit jamais.
 

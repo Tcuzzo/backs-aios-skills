@@ -40,11 +40,28 @@ continuation_binding:  # required only when native same-thread Stop continuation
   stall_count: measured repeated-progress observations
   progress_signature: current observable progress identity
 skills: relevant body/source, purpose, evidence to return, exit condition
+findings:
+  - finding_id: stable identity retained across retries, workers and prose changes
+    owner: current investigation or repair owner
+    symptom: observed behavior, not its explanation
+    producer_consumer: actual boundary traced by the investigation
+    acceptance_surface: source fixture | installed runtime | operator path
+    revision_or_deployment: exact identity to which the observation applies
+    evidence: locator and digest for the asserted predicate
+    root_cause: proven cause, or unknown plus missing observation and next discriminating probe
+    next_check: concrete predicate, command or live action
+    predecessor: prior terminal finding ID when conflicting evidence requires a linked successor
 evidence:
   red: failing behavior command, revision, output, sealed file hash
   green: scoped lint/type/test commands, revision, results
   quality: measured gauntlet evidence and remaining gates
   delivery: actual artifact/runtime/revision verification
+outcomes:
+  source: pending | satisfied | failed | unavailable
+  review: pending | satisfied | failed | unavailable
+  published: pending | satisfied | failed | unavailable
+  installed: pending | satisfied | failed | unavailable
+  live_acceptance: pending | satisfied | failed | unavailable
 unknowns: decision-relevant gaps and unavailable tooling
 next_action: concrete action and owner
 ```

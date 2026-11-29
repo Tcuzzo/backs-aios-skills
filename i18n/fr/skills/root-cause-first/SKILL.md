@@ -28,11 +28,16 @@ Deux lois gouvernent tout ce qui suit :
 
 1. **Lis l'erreur.** Énonce le symptôme en une phrase précise. Lis le vrai
    message, pas ce que tu t'attends à y lire. Nomme le rayon d'impact : qu'est-ce
-   qui dépend de la chose que tu soupçonnes ?
+   qui dépend de la chose que tu soupçonnes ? Applique cette méthode à chaque
+   défaut concret ou affirmation contestée. Garde son ID stable et consigne le
+   vrai producteur et consommateur, le localisateur de preuve, le responsable et
+   le prochain contrôle discriminant. Une cause inconnue n'est honnête que si elle
+   nomme l'observation manquante et la prochaine sonde.
 2. **Reproduis.** Fais survenir l'échec à la demande — en live, ou dans un test
-   en échec. **Chronomètre-le.** Un « échec » qui revient en millisecondes quand
-   le vrai travail prend des secondes, c'est une exception avalée tôt, pas du
-   vrai travail qui échoue. L'écart de timing est lui-même un indice.
+   en échec. Un rejeu capturé ou une sonde décisive isolée peut établir le
+   comportement source si le live est indisponible ; garde l'acceptation live
+   ouverte séparément. **Chronomètre, sans diagnostiquer par le timing seul.**
+   Un échec rapide peut être validation, cache, refus, retour anticipé ou exception avalée.
 3. **Vérifie les changements récents.** Diffe ce qui a changé depuis que ça
    marchait — code, config, environnement, dépendances. Si l'historique est
    long, bissecte-le.
@@ -47,6 +52,8 @@ Deux lois gouvernent tout ce qui suit :
 6. **Cause racine par hypothèse.** Formule une hypothèse falsifiable. Trouve LA
    sonde décisive qui la sépare des alternatives, et lance uniquement
    celle-là. Ne tire pas tout le pipeline « pour voir ce que ça donne ».
+   Consigne prédicat, résultat, révision ou identité de déploiement et digest de
+   preuve. N'attribue la cause qu'avec une preuve à la frontière producteur/consommateur.
 7. **Fixe chirurgicalement, à la bonne couture.** Le plus petit changement qui
    résout la cause racine. Préfère la source partagée unique (un normaliseur,
    un runner) à l'édition de N points d'appel. Quand c'est possible, rends le
@@ -86,8 +93,10 @@ déterministe (fige le temps, seede le RNG, gèle le réseau). Une boucle
 déterministe de deux secondes est un super-pouvoir.
 
 Pour les bugs intermittents, vise un taux de reproduction plus haut, pas une
-repro propre : boucle le déclencheur 100 fois, ajoute du stress, resserre les
-fenêtres de timing. Un flake à 50 % se débogue ; un flake à 1 %, non.
+repro propre. Choisis un échantillon borné selon taux observé, coût de la sonde
+et impact ; consigne graine, limite, essais exécutés, échecs et durée. N'ajoute
+du stress ou ne resserre les fenêtres que dans ce budget. Un échantillon propre
+ne prouve que cet échantillon, pas l'impossibilité d'un échec intermittent.
 
 Si tu ne peux vraiment pas construire de boucle, arrête-toi et dis-le. Liste ce
 que tu as essayé et demande à ton humain un accès, un artefact capturé, ou une

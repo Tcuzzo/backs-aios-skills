@@ -57,6 +57,15 @@ de salida; consulta referencias más profundas cuando hagan falta. Un único paq
 vigente registra responsable, estado y siguiente acción
 ([formato de paquete y traspaso](references/task-packet.md)). Evita registros duplicados.
 
+Cada defecto concreto o afirmación disputada conserva el mismo ID de hallazgo,
+productor/consumidor real, evidencia, responsable, superficie de aceptación,
+revisión/despliegue y siguiente chequeo. Reintentos y rutas reutilizan ese ID.
+Las correcciones de evidencia o causa son enmiendas atribuibles; los conflictos
+de identidad/prioridad inmutable crean un sucesor enlazado que preserva al
+predecesor. No conserves en silencio cambios de superficie afirmada, título/gravedad,
+confianza explícita, causa o adjudicación; campos opcionales heredados omitidos
+siguen siendo compatibles.
+
 Para adoptar capacidades, [absorb](../absorb/SKILL.md) se ocupa del mapa de
 capacidades y la integración nativa. [rea-investigation](../rea-investigation/SKILL.md)
 aporta evidencia de descubrimiento o verificación cuando corresponda y regresa a
@@ -74,6 +83,9 @@ ese mismo cupo.
    comportamiento que falla antes de la reparación. Conserva su archivo sellado
    y la identidad de su línea base. Para revisión o investigación, usa su contrato
    de evidencia sin fabricar cambios.
+   Si el contrato cambia intencionalmente, conserva el RED histórico sellado,
+   añade una fixture sucesora con nombre distinto y ejecuta el conjunto sucesor
+   instalado completo.
 2. **Construcción:** implementa el cambio completo más pequeño en la costura
    responsable; actualiza consumidores afectados y superficies de compatibilidad.
    Conserva el trabajo ajeno.
@@ -92,7 +104,9 @@ ese mismo cupo.
    o táctica. Al agotar límites, guarda un checkpoint del trabajo pendiente;
    nunca reinicies el presupuesto ni rebajes las comprobaciones.
 
-Cuando el candidato se estabilice, usa las puertas agregadas de integración que
+Un resultado solo de fuente no cierra la aceptación en vivo; separa resultados
+de fuente, revisión, publicación, instalación y aceptación en vivo. Cuando el
+candidato se estabilice, usa las puertas agregadas de integración que
 exige el repositorio. Informa las capacidades reales del entorno; no inventes
 herramientas, tests ni revisiones.
 

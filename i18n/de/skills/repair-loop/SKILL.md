@@ -21,6 +21,11 @@ Verändertes. Ein direkter Aufruf klärt fehlenden Kontext einmal. Lade Fundamen
 und erforderliche Understanding-Gates, sofern noch nicht verfügbar; nutze wayfinder
 nur für eine offene Route. Starte für einen Reparaturbefund nicht das äußere Build-Play neu.
 
+Führe jeden wesentlichen Befund in derselben Aufgabe und demselben Budget einmal
+durch [root-cause-first](../root-cause-first/SKILL.md). Bewahre stabile Fund-ID,
+Beleg, Verantwortlichen, Abnahmefläche, Revision/Deployment und nächsten Check;
+Wiederholungen verwenden denselben Befund statt eines neuen Journals.
+
 [bounded-loops](../bounded-loops/SKILL.md) besitzt gemeinsame Frist und Restversuche/-runden.
 Bewahre `mission_id`, `task_mode`, festen `base_sha` und aktuellen `candidate_sha`
 über Reproduktion, Änderungen, Tools, Modelle, Reviews und Übergaben hinweg.
@@ -32,13 +37,17 @@ Belege ohne Änderungen oder Promotion; Build-Handlungen brauchen diesen Aufgabe
 1. **Den betroffenen Pfad erden.** Prüfe Regeln, aktuellen Projektcode,
    Aufruferverträge und vorhandene Prüfungen. Nutze aktuelle relevante Belege
    weiter, statt das ganze Repository erneut zu auditieren.
-2. **Auf Live-Wahrheit reproduzieren.** Sieh das Versagen selbst, auf dem
-   echten Pfad, den der Mensch nutzt — kein Proxy-Probe, kein Vertrauen aufs
-   Wort des Bug-Reports. Keine Reproduktion, kein Fix.
+2. **Reproduzieren.** Sieh das Versagen auf dem echten Nutzerpfad. Ein
+   mitgeschnittener Replay oder begrenztes Fixture darf Quellverhalten belegen,
+   wenn live nicht verfügbar ist; die Live-Abnahme bleibt offen. Ohne belegte
+   Reproduktion gibt es keinen Fix.
 3. **Roter Vertrags-Test.** Schreib einen fehlschlagenden Test, der den Defekt
    einfängt, und committe ihn vor dem Fix. Beweis, dass er wirklich rot ist.
    Der Fix macht ihn grün; der Fix editiert den Test nie. Siehe
    [red-first](../red-first/SKILL.md).
+   Ändert sich ein Vertrag absichtlich, bewahre das historische RED-Siegel,
+   ergänze ein getrennt benanntes Nachfolger-Fixture und führe den vollständigen
+   installierten Nachfolger-Satz aus.
 4. **Fix die KLASSE an der Naht** — kein Punkt-Pflaster pro Symptom. Die volle
    Formel steht in [seam-engineering](../seam-engineering/SKILL.md).
 5. **Gezielte Prüfungen ausführen.** Leite mit [sniper-testing](../sniper-testing/SKILL.md)
@@ -69,7 +78,8 @@ Belege ohne Änderungen oder Promotion; Build-Handlungen brauchen diesen Aufgabe
    betroffenen Modulsuiten plus vorgeschriebene Projektprüfungen, dann autorisierte
    Lieferprozedur. Prüfe Verhalten auf der echten Nutzeroberfläche oder dem echten
    Kommando und erfasse genaue Kandidaten-/installierte Revision. Lokale Tests
-   und statische Upstream-Belege begründen keine Live-Lieferung. Schließe jeden
+   und statische Upstream-Belege begründen keine Live-Lieferung. Nur-Quelltext-
+   Ergebnisse schließen die Live-Abnahme niemals. Schließe jeden
    Befund dieser Schnittstelle oder dokumentiere je Befund ein ausdrückliches,
    belegtes „kein Bug“. „Den Großen gefixt, den Rest vertagt“ landet nicht.
 

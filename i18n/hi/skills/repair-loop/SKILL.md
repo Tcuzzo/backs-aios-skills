@@ -21,6 +21,11 @@ Direct invocation missing context एक बार बनाता है। Inv
 understanding gates उपलब्ध न हों तो load करें; unresolved route पर ही wayfinder लें।
 Repair finding के लिए outer build play फिर शुरू न करें।
 
+हर material finding को उसी task और budget में एक बार
+[root-cause-first](../root-cause-first/SKILL.md) से चलाएँ। Stable ID, evidence,
+owner, acceptance surface, revision/deployment और next check सुरक्षित रखें;
+retries नया ledger बनाने के बजाय उसी finding का उपयोग करें।
+
 [bounded-loops](../bounded-loops/SKILL.md) shared deadline और remaining attempt/round
 allowances का owner है। `mission_id`, `task_mode`, pinned `base_sha` और current
 `candidate_sha` को reproduction, edits, tools, models, reviews और handoffs में बचाएँ।
@@ -32,12 +37,14 @@ Nested call budget reset नहीं करता। Review/diagnosis बिन
 1. **Affected path ground करें।** Rules, project के current source, caller contracts
    और existing checks देखें। Whole-repo audit दोहराने की जगह current relevant evidence
    reuse करें।
-2. **Live सच पर reproduce करो।** Failure ख़ुद देखो, उसी असली रास्ते पर जो
-   इंसान इस्तेमाल करता है — कोई proxy probe नहीं, bug report की बात पर भरोसा
-   नहीं। Reproduction नहीं, तो fix नहीं।
+2. **Reproduce करो।** Failure को असली user path पर देखो। Live उपलब्ध न हो तो
+   captured replay या bounded fixture source behavior साबित कर सकता है; live
+   acceptance खुला रहेगा। Evidenced reproduction के बिना fix नहीं।
 3. **Red contract test।** Defect पकड़ने वाला failing test लिखो, और fix से
    पहले commit करो। साबित करो कि वह सच में red है। Fix उसे green करता है;
    fix test को कभी edit नहीं करता। देखो [red-first](../red-first/SKILL.md)।
+   Contract जानबूझकर बदले तो historical RED seal सुरक्षित रखो, अलग नाम वाला
+   successor fixture जोड़ो और पूरा installed successor set चलाओ।
 4. **Seam पर CLASS ठीक करो** — हर symptom पर एक point patch नहीं। पूरा
    formula [seam-engineering](../seam-engineering/SKILL.md) में है।
 5. **Scoped checks चलाएँ।** [sniper-testing](../sniper-testing/SKILL.md) से pinned
@@ -62,7 +69,8 @@ Nested call budget reset नहीं करता। Review/diagnosis बिन
    pass और required project checks करें, फिर authorized delivery procedure अपनाएँ।
    Human के actual surface (उनकी UI या command) पर behavior जाँचें और exact candidate/
    installed revision लिखें। Local tests और upstream static evidence live delivery
-   सिद्ध नहीं करते। Seam पर हर surfaced finding बंद करें या evidence सहित explicit
+   सिद्ध नहीं करते; source-only outcome live acceptance कभी बंद नहीं करता। Seam
+   पर हर surfaced finding बंद करें या evidence सहित explicit
    “not a bug” verdict दें। “बड़ा वाला ठीक, बाकी बाद में” land नहीं होता।
 
 ## Mission budget में iterate करें

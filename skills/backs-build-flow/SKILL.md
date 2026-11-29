@@ -46,6 +46,13 @@ reload only what the next action needs. For each selected specialist, state its
 purpose, expected evidence, and exit condition; read deeper references on demand.
 One current task packet tracks ownership, state, and the next action
 ([packet and handoff format](references/task-packet.md)). Avoid duplicate ledgers.
+For each material finding, invoke
+[root-cause-first](../root-cause-first/SKILL.md) once and keep its stable ID,
+evidence locator or digest, owner, acceptance surface, actual producer/consumer,
+and next discriminating check in that packet. Retries and route changes reuse the
+finding. A changed causal observation is an attributable amendment, not a silent
+overwrite; conflicting evidence on a terminal finding becomes a linked successor
+that preserves the historical record.
 For a Codex run that requests native same-thread continuation, bind that packet at
 each durable checkpoint with `python hooks/codex_stop_continuation.py bind-task-packet RUN_ID < task-packet.json`. The packet is the producer; the Stop
 adapter is the callback owner. Rebind after recording real progress and cumulative
@@ -73,6 +80,8 @@ cancellation, and required review.
 1. **RED:** [red-first](../red-first/SKILL.md) establishes a real failing behavior
    check before the fix. Preserve its sealed file and baseline identity. For a
    review or research task, use its evidence contract without manufacturing edits.
+   Preserve a historical seal when the intended contract changes and add a named
+   successor fixture; verify the complete installed successor set together.
 2. **Build:** implement the smallest complete change at the owning seam; update
    affected consumers and compatibility surfaces. Preserve unrelated work.
 3. **Lint and test:** [sniper-testing](../sniper-testing/SKILL.md) derives scope from
@@ -88,6 +97,10 @@ cancellation, and required review.
    blockers and preserve evidence. When an episode allowance is exhausted, checkpoint
    it before continuing the mission; do not lower the checks, reset old counters, or
    claim a worker is active when it is not.
+
+When live inputs are unavailable, a bounded fixture, captured replay, and source-only
+review may satisfy only their explicitly named predicates. Keep live acceptance open
+until the operator's actual path is exercised at the recorded installed revision.
 
 Use the repository's required aggregate landing gates once the candidate settles.
 Report actual capabilities of this host; do not invent tools, tests, or reviews.

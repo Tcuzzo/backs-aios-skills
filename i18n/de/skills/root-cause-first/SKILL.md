@@ -29,12 +29,17 @@ Zwei Gesetze regieren alles hier drunter:
 
 1. **Lies den Fehler.** Benenn das Symptom in einem präzisen Satz. Lies die
    echte Meldung, nicht das, was du erwartest. Benenn den Explosionsradius:
-   was hängt an dem Ding, das du verdächtigst?
+   was hängt an dem Ding, das du verdächtigst? Wende diese Methode auf jeden
+   konkreten Defekt oder strittigen Anspruch an. Bewahre seine stabile Fund-ID
+   und erfasse echten Produzenten und Konsumenten, Belegfundstelle, Verantwortlichen
+   und den nächsten unterscheidenden Check. Eine unbekannte Ursache ist nur dann
+   ehrlicher Eingang, wenn fehlende Beobachtung und nächste Probe benannt sind.
 2. **Reproduzier.** Bring das Versagen auf Kommando — live, oder in einem
-   fehlschlagenden Test. **Stopp die Zeit.** Ein „Versagen“, das in
-   Millisekunden zurückkommt, wo echte Arbeit Sekunden braucht, ist eine früh
-   geschluckte Exception, kein echtes Arbeits-Versagen. Die Zeitlücke ist
-   selbst ein Hinweis.
+   fehlschlagenden Test. Ein mitgeschnittener Replay oder eine isolierte
+   entscheidende Probe darf Quellverhalten belegen, wenn live nicht verfügbar
+   ist; die Live-Abnahme bleibt getrennt offen. **Stopp die Zeit, aber diagnostiziere
+   nie allein daraus.** Ein schnelles Versagen kann Validierung, Cache, Ablehnung,
+   früher Rücksprung oder eine geschluckte Exception sein.
 3. **Prüf jüngste Änderungen.** Diffe, was sich geändert hat, seit es zuletzt
    lief — Code, Config, Umgebung, Abhängigkeiten. Ist die Historie lang,
    bisektier sie.
@@ -49,6 +54,8 @@ Zwei Gesetze regieren alles hier drunter:
 6. **Grundursache per Hypothese.** Bild eine falsifizierbare Hypothese. Find
    die EINE entscheidende Probe, die sie von den Alternativen trennt, und fahr
    nur die. Feuer nicht die ganze Pipeline ab, „um zu sehen, was passiert“.
+   Erfasse Prädikat, Ergebnis, Revision oder Deployment-Identität und Beleg-Digest.
+   Weise die Ursache erst mit Belegen an der Produzenten-/Konsumentengrenze zu.
 7. **Fix chirurgisch, an der richtigen Naht.** Die kleinste Änderung, die die
    Grundursache auflöst. Bevorzug die eine geteilte Quelle (ein Normalizer,
    ein Runner) statt N Aufrufstellen zu editieren. Wo möglich, mach den Fix
@@ -87,9 +94,11 @@ konkrete Symptom asserten, nicht „ist nicht abgestürzt“), deterministisch
 (Zeit pinnen, RNG seeden, Netz einfrieren). Eine deterministische
 Zwei-Sekunden-Schleife ist eine Superkraft.
 
-Bei flatterhaften Bugs jag eine höhere Reproduktionsrate, keine saubere Repro:
-loope den Auslöser 100-mal, gib Stress dazu, verenge die Timing-Fenster. Ein
-50%-Flake ist debugbar; ein 1%-Flake nicht.
+Bei flatterhaften Bugs jag eine höhere Reproduktionsrate, keine saubere Repro.
+Wähle aus beobachteter Rate, Probekosten und Auswirkung ein begrenztes Sample;
+erfasse Seed, Versuchslimit, ausgeführte Versuche, Fehler und Laufzeit. Stress
+oder engere Timing-Fenster nur innerhalb dieses Budgets. Ein sauberes Sample
+belegt nur dieses Sample, nicht die Unmöglichkeit eines intermittierenden Fehlers.
 
 Kriegst du wirklich keine Schleife gebaut, stopp und sag es. List auf, was du
 versucht hast, und bitte deinen Menschen um Zugang, ein mitgeschnittenes

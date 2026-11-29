@@ -51,6 +51,13 @@ author-disjoint session चाहिए, जिसने author की बात
 packet ownership, state और next action रखता है
 ([packet और handoff format](references/task-packet.md))। दूसरा ledger न बनाएँ।
 
+हर concrete defect या disputed claim वही finding ID, actual producer/consumer,
+evidence, owner, acceptance surface, revision/deployment और next check रखता है।
+Retries और routes उसी ID का उपयोग करते हैं। Evidence या cause correction attributable
+amendment है; immutable identity/priority conflict predecessor को बचाने वाला linked
+successor बनाता है। Claimed surface, title/severity, explicit confidence, cause या
+adjudication में बदलाव चुपचाप retain न करें; omitted legacy optional fields compatible हैं।
+
 Adoption में [absorb](../absorb/SKILL.md) capability mapping और native integration
 का owner है। [rea-investigation](../rea-investigation/SKILL.md) जरूरत पर discovery
 या verification evidence देता है; वह caller को लौटता है, Absorb को फिर शुरू नहीं करता।
@@ -65,6 +72,8 @@ workers, model changes, repair findings और review rounds इसी allowance
 1. **RED:** [red-first](../red-first/SKILL.md) fix से पहले वास्तविक failing behavior
    check बनाता है। उसकी sealed file और baseline identity सुरक्षित रखें। Review या
    research task में उसका evidence contract उपयोग करें; अनावश्यक edits न गढ़ें।
+   Contract जानबूझकर बदले तो historical RED sealed रखें, अलग नाम वाला successor
+   fixture जोड़ें और पूरा installed successor set चलाएँ।
 2. **Build:** owning seam पर सबसे छोटा पूर्ण बदलाव करें; प्रभावित consumers और
    compatibility surfaces अपडेट करें। असंबंधित काम सुरक्षित रखें।
 3. **Lint और test:** [sniper-testing](../sniper-testing/SKILL.md) `base_sha` से
@@ -79,7 +88,9 @@ workers, model changes, repair findings और review rounds इसी allowance
    वही failure दोहरने पर hypothesis या तरीका बदलना जरूरी है। Limits समाप्त होने पर
    अधूरा काम checkpoint करें; budget reset या checks कमजोर कभी न करें।
 
-Candidate स्थिर होने पर repo के आवश्यक aggregate landing gates चलाएँ। इस host की
+Source-only outcome live acceptance बंद नहीं करता; source, review, published,
+installed और live-acceptance outcomes अलग रखें। Candidate स्थिर होने पर repo के
+आवश्यक aggregate landing gates चलाएँ। इस host की
 वास्तविक क्षमताएँ बताएँ; tools, tests या reviews गढ़ें नहीं।
 
 ## माँगा गया परिणाम पूरा करें

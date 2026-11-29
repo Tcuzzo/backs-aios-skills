@@ -27,11 +27,15 @@ license: "MIT"
 
 1. **Error पढ़ो।** Symptom एक सटीक वाक्य में बताओ। असली message पढ़ो, वह
    नहीं जो तुम्हें उम्मीद है। Blast radius का नाम लो: जिस चीज़ पर शक है, उस
-   पर क्या-क्या टिका है?
+   पर क्या-क्या टिका है? हर ठोस defect या disputed claim पर यह method लागू करो।
+   उसका stable finding ID रखो और actual producer/consumer, evidence locator,
+   owner तथा अगला discriminating check दर्ज करो। Unknown cause तभी ईमानदार
+   intake है जब missing observation और अगला probe बताए।
 2. **Reproduce करो।** Failure को माँग पर होने दो — live, या failing test
-   में। **वक़्त नापो।** जो "failure" milliseconds में लौटे जबकि असली काम
-   seconds लेता है, वह जल्दी निगला गया exception है, असली काम का fail होना
-   नहीं। Timing का फ़र्क़ ख़ुद एक सुराग़ है।
+   में। Live access न हो तो captured replay या isolated decisive probe source
+   behavior साबित कर सकता है; live acceptance अलग खुला रखो। **वक़्त नापो,
+   मगर केवल timing से diagnosis मत करो।** तेज़ failure validation, cache,
+   refusal, early return या swallowed exception हो सकता है।
 3. **हाल के बदलाव देखो।** आख़िरी बार काम करने के बाद से क्या बदला — code,
    config, environment, dependencies — उसका diff लो। History लंबी हो तो
    bisect करो।
@@ -44,7 +48,9 @@ license: "MIT"
    करो, source तक। Source ठीक करो, symptom कभी नहीं।
 6. **Hypothesis से root-cause निकालो।** एक falsifiable hypothesis बनाओ। वह
    एक निर्णायक probe ढूँढो जो उसे बाक़ी विकल्पों से अलग कर दे, और सिर्फ़ वही
-   चलाओ। "देखें क्या होता है" कहकर पूरी pipeline मत दाग़ो।
+   चलाओ। "देखें क्या होता है" कहकर पूरी pipeline मत दाग़ो। Predicate, result,
+   revision/deployment identity और evidence digest दर्ज करो। Producer/consumer
+   boundary पर evidence के बिना cause assign मत करो।
 7. **Surgical fix, सही seam पर।** Root cause हल करने वाला सबसे छोटा बदलाव। N
    call sites edit करने की जगह अकेला shared source (एक normalizer, एक runner)
    चुनो। जहाँ हो सके, fix को काम कर रहे रास्ते पर inert रखो — साबित हो कि
@@ -78,9 +84,10 @@ fuzz loop; bisection harness ताकि automated bisect चले; एक dif
 करो, "crash नहीं हुआ" नहीं), deterministic (time pin करो, RNG seed करो,
 network freeze करो)। दो-second का deterministic loop एक superpower है।
 
-Flaky bugs में साफ़ repro नहीं, ऊँची reproduction rate का पीछा करो: trigger
-को 100 बार loop करो, stress डालो, timing की खिड़कियाँ छोटी करो। 50% वाला
-flake debug हो सकता है; 1% वाला नहीं।
+Flaky bugs में साफ़ repro नहीं, ऊँची reproduction rate का पीछा करो। Observed
+rate, probe cost और impact से bounded sample चुनो; seed, attempt limit, चले
+attempts, failures और elapsed time दर्ज करो। Stress या छोटी timing windows केवल
+उस budget में। Clean sample केवल उसी sample का evidence है, flake की असंभवता नहीं।
 
 सच में loop बन ही न पाए, तो रुककर कह दो। जो आज़माया वह गिनाओ और अपने इंसान
 से access, कोई captured artifact, या अस्थायी instrumentation माँगो। बिना loop

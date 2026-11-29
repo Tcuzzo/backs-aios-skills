@@ -23,11 +23,28 @@ mission:
   inner_round_limit: declared before the current episode
   resources_remaining: measured tokens/cost/calls or explicitly unavailable
 skills: relevant body/source, purpose, evidence to return, exit condition
+findings:
+  - finding_id: 在重试、工作者和文字变化间保持稳定的身份
+    owner: 当前调查或修复负责人
+    symptom: 已观察行为，而非其解释
+    producer_consumer: 调查追踪到的真实边界
+    acceptance_surface: 源码 fixture | 已安装运行时 | 操作者路径
+    revision_or_deployment: 观察所对应的确切身份
+    evidence: 所断言谓词的证据位置和摘要
+    root_cause: 已证明原因，或未知并注明缺失观察和下一条区分性探针
+    next_check: 具体谓词、命令或实况行动
+    predecessor: 冲突要求关联后继时的前一个终态 finding ID
 evidence:
   red: failing behavior command, revision, output, sealed file hash
   green: scoped lint/type/test commands, revision, results
   quality: measured gauntlet evidence and remaining gates
   delivery: actual artifact/runtime/revision verification
+outcomes:
+  source: pending | satisfied | failed | unavailable
+  review: pending | satisfied | failed | unavailable
+  published: pending | satisfied | failed | unavailable
+  installed: pending | satisfied | failed | unavailable
+  live_acceptance: pending | satisfied | failed | unavailable
 unknowns: decision-relevant gaps and unavailable tooling
 next_action: concrete action and owner
 ```
