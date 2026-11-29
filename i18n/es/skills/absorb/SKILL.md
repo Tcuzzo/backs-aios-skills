@@ -68,7 +68,11 @@ Respeta `task_mode`: revisar o diagnosticar no autoriza ediciones nativas ni ent
    grasa que vas a soltar (registrada con ruido, nunca en silencio), y un test de
    contrato en rojo por capacidad que verifique un efecto real — un archivo, una
    fila en la base de datos, salida de verdad. Mockea solo el transporte de una API
-   externa de pago, nunca la lógica.
+   externa de pago, nunca la lógica. Para una extensión MCP, SDK, skill, programa,
+   harness, agente, bot o modelo, completa el
+   [contrato de alineación compartido](references/extension-contract.md). Es un
+   paquete transitorio de diseño y aceptación, no otro registro, runtime ni libro
+   de estado; cada campo apunta al responsable existente que lo consume.
 6. **Integración nativa.** Aplica [red-first](../red-first/SKILL.md): observa
    un fallo real y sella el contrato antes del arreglo mínimo en la costura responsable.
    Conserva intacto el test original. Acota los comandos reales de lint, tipos

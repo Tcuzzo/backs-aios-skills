@@ -59,7 +59,11 @@ allowances का owner है; discovery, builds, mutation, reviews, model chan
 5. **Re-engineering spec लिखो।** कौन से seams बनने हैं, कौन सा bloat गिराया जा रहा है
    (ज़ोर से दर्ज, कभी चुपचाप नहीं), और हर capability के लिए एक failing contract test जो
    असली side-effect जाँचे — एक file, database की row, असली output। सिर्फ paid external
-   API का transport mock करो, logic कभी नहीं।
+   API का transport mock करो, logic कभी नहीं। MCP, SDK, skill, program, harness,
+   agent, bot या model extension के लिए साझा
+   [extension alignment contract](references/extension-contract.md) भरें। यह अस्थायी
+   design और acceptance packet है, दूसरी registry, runtime या state ledger नहीं;
+   हर field उस existing owner को दिखाता है जो उसे consume करेगा।
 6. **Native integration।** [red-first](../red-first/SKILL.md) अपनाएँ: owning seam के
    minimal fix से पहले real failure देखें और contract seal करें। Original test file
    न बदलें। [sniper-testing](../sniper-testing/SKILL.md) से pinned `base_sha` और current

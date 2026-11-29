@@ -64,11 +64,17 @@ lié qui préserve le prédécesseur. Ne conserve pas silencieusement un changem
 de surface déclarée, titre/gravité, confiance explicite, cause ou décision ;
 les champs optionnels historiques omis restent compatibles.
 
-Pour une adoption, [absorb](../absorb/SKILL.md) possède la carte des capacités et
-l'intégration native. [rea-investigation](../rea-investigation/SKILL.md) apporte
-les preuves de découverte ou de vérification pertinentes et retourne à son
-appelant sans relancer Absorb récursivement. Le travail ordinaire sur les sources
-utilise directement code et tests.
+Avant d'implémenter une extension MCP, SDK, skill, programme, harness, agent, bot ou
+modèle, native ou adoptée, remplir l'unique
+[contrat d'alignement canonique](../absorb/references/extension-contract.md)
+dans ce dossier de tâche. Le travail natif utilise directement la référence sans
+entrer dans la recherche d'art antérieur. Pour une adoption,
+[absorb](../absorb/SKILL.md) possède la carte des capacités et l'intégration native et
+atteint la même référence depuis son étape de spécification de réingénierie. Le
+contrat n'ajoute ni second flux, ni registre, ni journal d'état.
+[rea-investigation](../rea-investigation/SKILL.md) apporte les preuves de découverte
+ou de vérification pertinentes et retourne à son appelant sans relancer Absorb
+récursivement. Le travail ordinaire sur les sources utilise directement code et tests.
 
 ## Exécuter la boucle bornée RED → GREEN
 

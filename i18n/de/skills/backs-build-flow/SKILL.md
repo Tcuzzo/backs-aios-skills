@@ -64,10 +64,16 @@ Identität/Priorität erzeugen einen verknüpften Nachfolger, der den Vorgänger
 Ursache oder Entscheidung dürfen nicht still übernommen werden; fehlende optionale
 Legacy-Felder bleiben kompatibel.
 
-Bei Übernahmen verantwortet [absorb](../absorb/SKILL.md) die Fähigkeitskarte und
-native Integration. [rea-investigation](../rea-investigation/SKILL.md) liefert bei
-Bedarf Entdeckungs- oder Verifikationsbelege und kehrt zum Aufrufer zurück, ohne
-Absorb rekursiv neu zu starten. Normale Quelltextarbeit verwendet direkt Code und Tests.
+Vor der Implementierung einer nativen oder übernommenen MCP-, SDK-, Skill-, Programm-,
+Harness-, Agent-, Bot- oder Modell-Erweiterung ist der eine kanonische
+[Erweiterungs-Ausrichtungsvertrag](../absorb/references/extension-contract.md)
+in diesem Task-Paket auszufüllen. Native Arbeit nutzt die Referenz direkt, ohne die
+Prior-Art-Suche zu starten. Bei Übernahmen verantwortet [absorb](../absorb/SKILL.md)
+die Fähigkeitskarte und native Integration und erreicht dieselbe Referenz über den
+Schritt für die Re-Engineering-Spezifikation. Der Vertrag fügt keinen zweiten Ablauf,
+keine Registry und kein Ledger hinzu. [rea-investigation](../rea-investigation/SKILL.md)
+liefert bei Bedarf Entdeckungs- oder Verifikationsbelege und kehrt zum Aufrufer zurück,
+ohne Absorb rekursiv neu zu starten. Normale Quelltextarbeit verwendet direkt Code und Tests.
 
 ## Die begrenzte RED → GREEN-Schleife ausführen
 

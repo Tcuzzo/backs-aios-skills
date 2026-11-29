@@ -49,9 +49,13 @@ license: MIT
 已变化的声称验收面、标题/严重度、显式置信度、原因或裁决；省略的旧版可选字段
 仍保持兼容。
 
-采用外部能力时，[absorb](../absorb/SKILL.md) 负责能力映射和原生集成。
-[rea-investigation](../rea-investigation/SKILL.md) 在需要时提供发现或验证证据，
-然后返回调用方，不递归启动 Absorb。普通源码工作直接使用源码和测试。
+实现任何原生或采用的 MCP、SDK、技能、程序、支架、智能体、机器人或模型扩展前，
+都必须在当前任务包内填写唯一规范的
+[扩展对齐契约](../absorb/references/extension-contract.md)。原生工作直接
+使用该引用，不进入既有技术发现。采用外部能力时，[absorb](../absorb/SKILL.md)
+负责能力映射和原生集成，并从其再工程规范步骤到达同一引用。该契约不增加第二套
+工作流、注册表或账本。[rea-investigation](../rea-investigation/SKILL.md) 在需要时提供
+发现或验证证据，然后返回调用方，不递归启动 Absorb。普通源码工作直接使用源码和测试。
 
 ## 执行有界的 RED → GREEN 循环
 

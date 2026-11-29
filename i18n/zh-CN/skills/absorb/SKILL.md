@@ -47,7 +47,10 @@ operator essence 和已载入技能正文。[bounded-loops](../bounded-loops/SKI
    每一项能力都要**保留，或拿出证据否决**。悄悄丢掉一项能力就是缺陷。
 5. **写改造规格。** 要搭的接缝、要砍的臃肿（大声记录，绝不悄悄删），以及每项能力一条
    会失败的契约测试——断言真实的副作用：一个文件、一行数据库记录、一份真实输出。
-   只允许 mock 付费外部 API 的传输层，逻辑绝不 mock。
+   只允许 mock 付费外部 API 的传输层，逻辑绝不 mock。对 MCP、SDK、技能、程序、支架、
+   智能体、机器人或模型扩展，填写共享的
+   [扩展对齐契约](references/extension-contract.md)。它只是临时设计与验收包，不是第二套
+   注册表、运行时或状态账本；每个字段都指向消费它的现有负责人。
 6. **原生集成。** 应用 [red-first](../red-first/SKILL.md)：在负责行为的接缝上做
    最小修复前，观察真实失败并封存契约。原始测试文件保持不变。
    用 [sniper-testing](../sniper-testing/SKILL.md) 根据固定的 `base_sha`、当前

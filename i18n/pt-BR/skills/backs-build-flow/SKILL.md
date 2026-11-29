@@ -64,10 +64,16 @@ imutável cria sucessor vinculado que preserva o predecessor. Não retenha em
 silêncio mudanças de superfície alegada, título/severidade, confiança explícita,
 causa ou adjudicação; campos opcionais legados omitidos continuam compatíveis.
 
-Para adoção, [absorb](../absorb/SKILL.md) cuida do mapa de capacidades e da integração
-nativa. [rea-investigation](../rea-investigation/SKILL.md) fornece evidências de
-descoberta ou verificação quando pertinente; retorna ao chamador sem iniciar
-Absorb recursivamente. Trabalho comum com código-fonte usa diretamente código e tests.
+Antes de implementar uma extensão MCP, SDK, skill, programa, harness, agente, bot ou
+modelo, nativa ou adotada, preencha o único
+[contrato canônico de alinhamento](../absorb/references/extension-contract.md)
+neste pacote de tarefa. O trabalho nativo usa a referência diretamente sem entrar na
+descoberta de arte anterior. Para adoção, [absorb](../absorb/SKILL.md) cuida do mapa de
+capacidades e da integração nativa e alcança a mesma referência na etapa da especificação
+de reengenharia. O contrato não cria outro fluxo, registro ou livro de estado.
+[rea-investigation](../rea-investigation/SKILL.md) fornece evidências de descoberta ou
+verificação quando pertinente; retorna ao chamador sem iniciar Absorb recursivamente.
+Trabalho comum com código-fonte usa diretamente código e tests.
 
 ## Execute o ciclo limitado RED → GREEN
 

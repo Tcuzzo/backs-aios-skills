@@ -68,7 +68,11 @@ ni modifications natives ni livraison.
 5. **Écris la spec de réingénierie.** Les coutures à construire, le gras que tu retires
    (consigné à voix haute, jamais en silence), et un test-contrat en échec par capacité,
    qui vérifie un effet réel — un fichier, une ligne en base, une vraie sortie. Ne mocke
-   que le transport d'une API externe payante, jamais la logique.
+   que le transport d'une API externe payante, jamais la logique. Pour une extension
+   MCP, SDK, skill, programme, harness, agent, bot ou modèle, remplis le
+   [contrat d'alignement partagé](references/extension-contract.md). C'est un dossier
+   transitoire de conception et d'acceptation, pas un autre registre, runtime ou
+   journal d'état ; chaque champ pointe vers le responsable existant qui le consomme.
 6. **Intégration native.** Applique [red-first](../red-first/SKILL.md) : observe
    un vrai échec et scelle le contrat avant la correction minimale à la frontière
    responsable. Garde le fichier de test initial intact. Cible les vraies commandes

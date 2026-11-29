@@ -66,11 +66,17 @@ predecesor. No conserves en silencio cambios de superficie afirmada, título/gra
 confianza explícita, causa o adjudicación; campos opcionales heredados omitidos
 siguen siendo compatibles.
 
-Para adoptar capacidades, [absorb](../absorb/SKILL.md) se ocupa del mapa de
-capacidades y la integración nativa. [rea-investigation](../rea-investigation/SKILL.md)
-aporta evidencia de descubrimiento o verificación cuando corresponda y regresa a
-quien la llamó sin iniciar Absorb recursivamente. Para código fuente ordinario,
-usa directamente el código y sus tests.
+Antes de implementar una extensión MCP, SDK, skill, programa, harness, agente, bot o
+modelo, nativa o adoptada, completa el único
+[contrato canónico de alineación](../absorb/references/extension-contract.md)
+dentro de este paquete de tarea. El trabajo nativo usa la referencia directamente sin
+entrar en el descubrimiento de arte previo. Para adoptar capacidades,
+[absorb](../absorb/SKILL.md) se ocupa del mapa de capacidades y la integración nativa
+y llega a la misma referencia desde su paso de especificación de reingeniería. El
+contrato no añade otro flujo, registro ni libro de estado.
+[rea-investigation](../rea-investigation/SKILL.md) aporta evidencia de descubrimiento
+o verificación cuando corresponda y regresa a quien la llamó sin iniciar Absorb
+recursivamente. Para código fuente ordinario, usa directamente el código y sus tests.
 
 ## Ejecuta el ciclo acotado RED → GREEN
 
