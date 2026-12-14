@@ -1,4 +1,5 @@
 ---
+skill_id: design-taste
 name: "design-taste"
 description: "Use before building anything visual (a site, app, dashboard, console, or deck) so it ships with real taste instead of generic AI defaults. Trigger words: design, UI, taste, design tokens, design system, accessibility, WCAG, screenshot critique, dark mode, restyle."
 license: "MIT"
@@ -45,14 +46,19 @@ give the builder eyes with a screenshot loop, and gate on accessibility — hard
    polish), never one-shot. The critic is a grader: pick a non-builder grader,
    chosen live by capability and availability from the configured rung matrix
    (the authoring execution that built is recorded as provenance and
-   disqualified; the reviewer uses a fresh author-disjoint session),
+   disqualified; a same model, rung, or family reviewer in a fresh,
+   author-disjoint session is always allowed),
    scoring named axes, never one holistic score. Resolve the
    critic model from config at call time — a pinned model id retires someday and
    takes the whole loop down with it.
-7. **Score the 8-axis taste rubric.** 0–3 per axis, and every axis must score ≥ 2:
+7. **Score the 9-axis taste & human-clarity rubric.** 0–3 per axis, and every axis must score ≥ 2:
    token-adherence · layout/hierarchy · typography · color/contrast · motion ·
-   dark-light parity · accessibility · designed-vs-mean gut check ("does this look
-   designed, or like the average of everything?"). One axis under 2 = not done.
+   dark-light parity · accessibility · non-engineer clarity ("can a non-engineer
+   immediately understand what the system is doing, what each control does, and
+   what to click next without decoding jargon or raw logs?") · designed-vs-mean
+   gut check ("does this look designed, or like the average of everything?").
+   One axis under 2 = not done. Keep technical output secondary/collapsible
+   ("Technical details") so the machine meets the person operating it.
 8. **Enforce the accessibility HARD gate (WCAG 2.2).** Pointer targets ≥ 24×24 CSS px.
    Visible focus indicator ≥ 2px perimeter at ≥ 3:1 contrast. Text contrast ≥ 4.5:1
    normal, ≥ 3:1 large text and UI components. Fully keyboard-navigable. Contrast

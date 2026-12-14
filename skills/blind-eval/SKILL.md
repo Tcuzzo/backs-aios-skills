@@ -31,8 +31,7 @@ reverts. Only proven uplift lands.
 4. **Seat a judge that authored neither** — a non-builder grader, chosen live by
    capability and availability from the configured rung matrix (the authoring
    execution that built is recorded as provenance and disqualified; a same
-   model, rung, or family judge in a fresh, author-disjoint session is permitted
-   where the configured runtime allows), or a human. The author never grades
+   model, rung, or family judge in a fresh, author-disjoint session is always allowed), or a human. The author never grades
    its own work.
 5. **Judge on merits.** Score each rubric axis. Cite evidence from the artifact
    for every score — a verdict without evidence is a guess.

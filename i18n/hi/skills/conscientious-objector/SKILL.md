@@ -1,7 +1,7 @@
 ---
 name: conscientious-objector
 description: 'Use when an IDE agent (Cursor, Codex, Claude Code) is operating inside
-  BACKS / BACKSAIOS and a human-quality watchdog is needed to verify the harness is
+  BACKS / BACKS AIOS and a human-quality watchdog is needed to verify the harness is
   being used truthfully. The Conscientious Objector flips the build RED and strips
   tools from any agent that bypasses the harness (missing skill invocation, mock-theater
   tests, claim-vs-code drift, silent fallbacks, hidden restrictions). It NEVER sides
@@ -9,7 +9,7 @@ description: 'Use when an IDE agent (Cursor, Codex, Claude Code) is operating in
   the operator can disarm via dual-factor (authenticator TOTP + Telegram approval
   button) within a 90-second window. Trigger words: CO, conscientious objector, harness
   watchdog, harness truthfulness, harness bypass, going outside the runtime, harness
-  veto, RED flip, tool strip, RED FLAG, dual-factor kill switch, sentry lock, BACKSAIOS
+  veto, RED flip, tool strip, RED FLAG, dual-factor kill switch, sentry lock, BACKS AIOS
   IDE watchdog.'
 license: MIT
 metadata:
@@ -25,7 +25,7 @@ session is running inside the BACKS repo.
 
 ## When the CO is the right organ
 
-Any agent building with BACKSAIOS in an IDE — Cursor, Codex, or Claude Code —
+Any agent building with BACKS AIOS in an IDE — Cursor, Codex, or Claude Code —
 needs a watchdog that:
 
 - Refuses to side with the agent when the harness is bypassed.

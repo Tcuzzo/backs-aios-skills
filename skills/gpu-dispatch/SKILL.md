@@ -1,6 +1,6 @@
 ---
 name: "gpu-dispatch"
-description: "Use when dispatching local models to GPUs — scheduling inference work, picking a card, or managing model residency. One model per GPU, no spill to system RAM, keep warm through the loop, unload at loop end, admit by measured truth. Trigger words: gpu, vram, gpu dispatch, model loading, keep alive, resident model, local inference, spill, warm."
+description: "Use when dispatching local models to GPUs — scheduling inference work, picking a card, or managing model residency. Several models may share a GPU when all of them fit in VRAM, no spill to system RAM, keep warm through the loop, unload at loop end, admit by measured truth. Trigger words: gpu, vram, gpu dispatch, model loading, keep alive, resident model, local inference, spill, warm."
 license: "MIT"
 ---
 
@@ -20,10 +20,12 @@ Enforce these in the dispatcher as code — never as a rule a model must remembe
 
 ## The four rules
 
-1. **One model resident per card, at a time.** Before any dispatch, read the
-   node's live loaded-model state from the runtime's own API. If a different
-   model is resident, either use it or unload it first. Never load a second
-   model beside it.
+1. **Several models may share a card when all of them fit.** Before any
+   dispatch, read the node's live loaded-model state from the runtime's own
+   API. Load beside a resident model when everything fits fully in VRAM above
+   the card's reserve floor (`size_vram == size` for every resident, no spill
+   to system RAM, ever), and evict only what the new model does not fit beside
+   (operator ruling 2026-11-25).
 2. **No spill to system RAM — abort, not slow-run.** Verify the model fits
    entirely in the card's free VRAM before dispatch, and assert it stays fully
    in VRAM during work. Any spill into system RAM is an ABORT, not a degraded
@@ -56,7 +58,7 @@ defect. Only the human's live word adds or lifts a fence.
 
 ## Hard rules (what fails this skill)
 
-- Loading a second model onto a card that already has one resident.
+- Loading a model onto a card when all residents cannot stay fully in VRAM above `reserve_mb` (`size_vram == size`).
 - Continuing a run after detecting VRAM spill instead of aborting.
 - An unbounded keep-alive, or unloading between jobs inside one loop.
 - Denying a card based on a config note, marker file, or assumption instead of
