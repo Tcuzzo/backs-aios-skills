@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "backs-aios",
-  "version": "0.9.11",
+  "version": "0.9.12",
   "description": "Portable BACKS AIOS skills for grounded coding, repair, review, and delivery.",
   "author": {
     "name": "Tcuzzo",
     "url": "https://github.com/Tcuzzo"
   },
-  "homepage": "https://github.com/Tcuzzo/backs-aios-skills",
+  "homepage": "https://tcuzzo.github.io/",
   "repository": "https://github.com/Tcuzzo/backs-aios-skills",
   "license": "MIT",
   "keywords": [
@@ -29,7 +29,7 @@
           "Read",
           "Write"
         ],
-        "websiteURL": "https://github.com/Tcuzzo/backs-aios-skills",
+        "websiteURL": "https://tcuzzo.github.io/",
         "defaultPrompt": [
           "Load BACKS AIOS optimus and ground this coding session.",
           "Use the BACKS AIOS repair loop on this bug.",

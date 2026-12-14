@@ -5,7 +5,7 @@
 
 # BACKS AIOS Skills
 
-**Read this in:** [Espanol](i18n/es/README.md) · [Portugues (BR)](i18n/pt-BR/README.md) · [Francais](i18n/fr/README.md) · [Deutsch](i18n/de/README.md) · [Hindi](i18n/hi/README.md) · [Simplified Chinese](i18n/zh-CN/README.md)
+**Read this in:** [Espanol](i18n/es/README.md) · [Portugues (BR)](i18n/pt-BR/README.md) · [Francais](i18n/fr/README.md) · [Deutsch](i18n/de/README.md) · [Hindi](i18n/hi/README.md) · [Simplified Chinese](i18n/zh-CN/README.md) · **Home:** [tcuzzo.github.io](https://tcuzzo.github.io/)
 
 **The model decides. The runtime owns state, files, and rules — and if the model
 reaches for state it does not own, the system fails loud instead of guessing.**
@@ -16,7 +16,7 @@ and Build Flow bodies at session start. A missing body produces a visible diagno
 the hook does not deny tools or invent a successful loading receipt.
 
 This pack is that discipline pulled out of a running agent platform and rebuilt as
-plain markdown: **62 source skill folders, 8 named plays, 15 command entry points.** Any agent can
+plain markdown: **63 source skill folders, 8 named plays, 15 command entry points.** Any agent can
 load them. Claude Code, Codex, Cursor, OpenCode, or a bare API loop.
 
 Two of the skills are the load-bearing ones. **No mock theater** — a test that passes
@@ -49,14 +49,18 @@ continues. The public plugin includes the method and validator, never a person's
 profile. Intent compilation interprets the request; intent deduction resolves real
 remaining choices inside it.
 
-The source has **62 skill folders**, including **3 compatibility aliases** and
-**8 command adapters**; each locale mirrors **54 non-command folders**. Distributed
+The source has **63 skill folders**, including **3 compatibility aliases** and
+**8 command adapters**; each locale mirrors **55 non-command folders**. Distributed
 canonical bundles remove alias folders where the host would discover duplicate
 names. See [release 0.9.5](docs/releases/0.9.5.md) for the integration and verification,
-[release 0.9.6](docs/releases/0.9.6.md) for the model-agnostic clarification, and
-[release 0.9.7](docs/releases/0.9.7.md) for native Codex Build Flow continuation, and
-[release 0.9.8](docs/releases/0.9.8.md) for the public blind-spot bridge and the
-honest-expectations README.
+[release 0.9.6](docs/releases/0.9.6.md) for the model-agnostic clarification,
+[release 0.9.7](docs/releases/0.9.7.md) for native Codex Build Flow continuation,
+[release 0.9.8](docs/releases/0.9.8.md) for the public evidence bridge and the
+honest-expectations README, [release 0.9.9](docs/releases/0.9.9.md) for the canonical
+`blind-spot` skill, [release 0.9.10](docs/releases/0.9.10.md) for root-cause ledger
+amendments, [release 0.9.11](docs/releases/0.9.11.md) for the unified extension
+contract, and [release 0.9.12](docs/releases/0.9.12.md) for GPU co-residency,
+9-axis design clarity, attribute-card tribunal reviews, and privacy hardening.
 
 ## What this does
 

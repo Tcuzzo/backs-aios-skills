@@ -1,11 +1,11 @@
 {
   "name": "backs-aios",
-  "version": "0.9.11",
+  "version": "0.9.12",
   "description": "Agent operating system for coding sessions: harness-first boot, red-first repair, independent blind review, and bounded autonomous delivery.",
   "author": {
     "name": "Tcuzzo"
   },
-  "homepage": "https://github.com/Tcuzzo/backs-aios-skills",
+  "homepage": "https://tcuzzo.github.io/",
   "repository": "https://github.com/Tcuzzo/backs-aios-skills",
   "license": "MIT",
   "keywords": [

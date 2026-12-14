@@ -1,6 +1,6 @@
 # Install BACKS AIOS
 
-BACKS AIOS ships 62 source skill folders, 8 named plays, and 15 command
+BACKS AIOS ships 63 source skill folders, 8 named plays, and 15 command
 entry points with native packaging for Claude Code, Codex, Cursor, and OpenCode.
 There is no build step and no runtime dependency for the skills themselves.
 
@@ -45,7 +45,7 @@ Supported `--target` / `-Target` values:
 
 | Target | Registration path | What loads it |
 | --- | --- | --- |
-| `codex` | `~/.codex/skills/<name>/SKILL.md` | Codex CLI, app, and IDE extension; all 62 source skill folders; plain skills use the explicit loader when no context hook is active |
+| `codex` | `~/.codex/skills/<name>/SKILL.md` | Codex CLI, app, and IDE extension; all 63 source skill folders; plain skills use the explicit loader when no context hook is active |
 | `cursor` | `~/.cursor/plugins/local/backs-aios` | Cursor IDE and Cursor CLI (`agent`); full plugin with skills, commands, and native hook |
 | `opencode` | `~/.config/opencode/skills/<name>/SKILL.md` + `commands/*.md` + `~/.config/opencode/plugins/backs-aios.js` | OpenCode terminal and desktop, including all 15 slash commands and the ESM adapter that calls the shared JavaScript gate evaluator |
 | `claude` | `~/.claude/skills/<name>/SKILL.md` | Claude Code loads the canonical skills directly; no duplicate legacy commands and no hook; the marketplace plugin adds the hook |
@@ -89,7 +89,7 @@ For a direct GitHub clone, the portable route is:
 ./install.sh --target codex
 ```
 
-Codex discovers the 62 source skill folders on the next
+Codex discovers the 63 source skill folders on the next
 thread. `optimus` and `design-taste` already exist as canonical skills, so all 15
 command capabilities are invocable without duplicate adapters. Codex plugins do not
 ingest `command-adapters/`; invoke the matching namespaced skill (for example,

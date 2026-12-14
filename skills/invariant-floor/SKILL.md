@@ -1,4 +1,5 @@
 ---
+skill_id: invariant-floor
 name: "invariant-floor"
 description: "Use when setting up an agent harness, reviewing autonomous work, or deciding whether a change may land. The numbered floor of laws every autonomous change must satisfy — no fake green, loud failures, bounded autonomy, provenance, whole-seam closure. Trigger words: invariants, floor, landing gate, quality floor, hard rules, may this land, autonomous quality."
 license: "MIT"
@@ -28,7 +29,8 @@ the work — it drives the repair loop until the law IS true, then the change la
    A suite that mocks the exact seam under change proves nothing.
 3. **Builder never grades its own work.** An independent grader (a model or
    agent whose authoring execution did not build the change) must pass it
-   before it lands, using a fresh author-disjoint session.
+   before it lands; a same model, rung, or family reviewer in a fresh,
+   author-disjoint session is always allowed.
 4. **No fake green.** Never claim a capability off a proxy probe while the real
    surface is broken. Proof happens on the real path, not a stand-in.
 5. **Loud failures, never a silent fallback.** Errors raise or return a loud
