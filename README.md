@@ -497,3 +497,8 @@ Where a skill grew out of someone else's scaffold, [NOTICE.md](NOTICE.md) names
 the source, the license, and exactly what was taken, and the credit stays in the
 skill file. Six skills were re-engineered from Matt Pocock's scaffolds; the
 design wrapped around them is this pack's own.
+
+## Support the build
+
+BACKS AIOS skills are free and MIT licensed. If they save you time, you can
+[buy me a coffee](https://buymeacoffee.com/cuzzothubot).
