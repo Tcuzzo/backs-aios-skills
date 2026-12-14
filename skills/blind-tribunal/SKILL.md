@@ -34,14 +34,10 @@ Run the evidence before any juror sits.
 ## The seats
 
 Eight jurors, one lens each. Each is picked live from a rung that carries the
-lens's required capability, with the authoring execution that built recorded as
-provenance on the run record (`--builder`, `builder_family`, where the runner
-the operator actually uses carries them) so the resolver — where one exists —
-can refuse that exact authoring execution out loud before any dispatch. The
-authoring execution and any session that inherited the builder's conversation
-or context are disqualified by recorded evidence, not by a model or family
-label; a fresh, author-disjoint session that carries none of that conversation
-may always use the same model, rung, or family.
+lens's required capability. Exclude the authoring execution (recorded as
+provenance on the run record where the runner supports it) and any session that
+inherited the builder's conversation or context; each reviewer runs in a fresh,
+author-disjoint execution with independent authorship and recorded provenance.
 A juror asked to check everything checks nothing well.
 
 | Juror | Lens id | Tier | The question it asks |
@@ -110,37 +106,30 @@ separation is the session, not the model name.
 ## The builder is declared, and the exclusion is recorded session isolation
 
 Builder exclusion used to be something jurors were asked to remember. In the
-tribunal's own dogfood the operator-safety seat led with the very model that had built
+tribunal's own dogfood the operator-safety seat led with the very execution that had built
 the candidate, and nothing recorded or excluded it — the author graded its own work for
 two rounds and every builder-is-not-grader claim on those rounds was unfounded. The
-fix is to require RECORDED session-context evidence; family or model-label flags alone
-cannot identify a session and the public pack ships none. What follows is therefore conditional on the runner the operator actually uses.
+fix is to require RECORDED session-context evidence; model labels alone
+cannot identify a session and the public pack ships no Fleet resolver. What follows is therefore conditional on the runner the operator actually uses.
 
-- **Convene with the builder named**, where the runner actually supports it
-  (e.g. `--builder <identity>` where the runner knows such a flag; otherwise
-  as a run-record field where the runner records it). The run record carries
-  the authoring execution that built and `builder_family` for the resolver to
-  read where the runner supplies it. The authoring execution and any session
-  that inherited the builder's conversation or context are disqualified out
-  loud, before any dispatch, on every ladder. A lens left with no rung HOLDS —
-  it never falls back to the builder because the builder was the only seat
-  left. The exclusion is the recorded authoring execution that built; it is
-  recorded as provenance, not enforced as a blanket model, rung, family, or
-  vendor gate. Family/provider flags are not session identity and do not by
-  themselves exclude anyone.
-- **Any capable model may sit in a fresh, author-disjoint session.** Model family
-  is provenance only, never an admission rule. What is barred: a juror
-  inheriting the builder's conversation or context.
-- **Prove session isolation with recorded evidence, not a new model name:**
-  after the first convene with the builder declared, the receipt must show the
-  grader ran in a fresh, author-disjoint session that did not see the
-  builder's conversation or inherit its context — and the envelope was
+- **Convene with the authoring execution recorded**, where the runner actually
+  supports it (as a run-record field where the runner records it). Exclude that
+  authoring execution and any session that inherited the builder's conversation
+  or context out loud, before any dispatch, on every ladder. A lens left with no
+  eligible rung HOLDS — it never falls back to the authoring execution because
+  it was the only seat left. The exclusion is the recorded authoring execution
+  and inherited context, never an unrecorded assumption.
+- **Independent authorship requires fresh execution.** Any capable rung may sit
+  in a fresh, author-disjoint session. What is barred: a juror continuing the
+  authoring execution or inheriting the builder's conversation or context.
+- **Prove session isolation with recorded evidence, not a model label:**
+  after the first convene with the authoring execution recorded, the receipt
+  must show the grader ran in a fresh, author-disjoint session that did not see
+  the builder's conversation or inherit its context — and the envelope was
   author-redacted, frozen, and bound to the receipt before any juror was paid.
-  The proof is the recorded session-context evidence, not a model or family
-  label. `builder_family` (where the runner records it) is provenance, not a
-  session identifier; any capable model may review in a fresh session.
+  The proof is the recorded session-context and execution provenance.
 - **Record the route as provenance:** the actual model, provider, transport, host,
-  and fallback reason for each seat.
+  fallback reason, authoring execution, and reviewer session for each seat.
   The public pack ships no Fleet resolver; it does not enforce this exclusion
   for you.
 
@@ -280,10 +269,11 @@ Strict machine-parseable JSON, one object, no prose:
 2. Build to green.
 3. Run sniper-testing, then the clean-code-gauntlet, on the CURRENT files, and build
    the envelope from those files plus that evidence.
-4. Seat the eight jurors by tier, one attribute card each, excluding the authoring execution that built
+4. Seat the eight jurors by tier, one attribute card each, in fresh, author-disjoint
+   sessions, excluding the authoring execution that built
    ([fleet-ladder](../fleet-ladder/SKILL.md) resolves what is live; the authoring
-   execution that built is recorded as provenance and excluded, and a same model,
-   rung, or family reviewer in a fresh, author-disjoint session is always allowed). Seat them in parallel; local cards
+   execution and reviewer session are recorded as provenance, and the authoring
+   execution is excluded). Seat them in parallel; local cards
    serialize themselves.
 5. The deep-state jurors also verify, not just read: the new tests pass; the regression
    suite is no worse than baseline; and a fake-green check — a test that SHOULD fail
@@ -301,8 +291,8 @@ Strict machine-parseable JSON, one object, no prose:
 
 - The builder never grades its own work: not the same authoring execution, not
   the same session that saw the builder's conversation, not the same context
-  that inherited it. A fresh, author-disjoint session is the floor — same model,
-  rung, or family in a fresh session is always allowed.
+  that inherited it. Fresh execution, independent authorship, and recorded
+  provenance are the floor.
 - The verifier, when one is fused with a primary, runs in a fresh session that
   never continues the author's execution; a verifier that does continue it
   holds instead.
