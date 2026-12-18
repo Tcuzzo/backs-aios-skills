@@ -59,8 +59,9 @@ names. See [release 0.9.5](docs/releases/0.9.5.md) for the integration and verif
 honest-expectations README, [release 0.9.9](docs/releases/0.9.9.md) for the canonical
 `blind-spot` skill, [release 0.9.10](docs/releases/0.9.10.md) for root-cause ledger
 amendments, [release 0.9.11](docs/releases/0.9.11.md) for the unified extension
-contract, and [release 0.9.12](docs/releases/0.9.12.md) for GPU co-residency,
-9-axis design clarity, attribute-card tribunal reviews, and privacy hardening.
+contract, [release 0.9.12](docs/releases/0.9.12.md) for GPU co-residency,
+9-axis design clarity, attribute-card tribunal reviews, and privacy hardening, and
+[release 0.9.13](docs/releases/0.9.13.md) for a gate that stays quiet once a session is grounded.
 
 ## What this does
 
