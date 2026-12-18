@@ -188,6 +188,17 @@ function receiptMatches(receipt, sessionId, root, rows) {
 function stateExists(sessionId) {
   return hasCanonicalManifest() ? canonicalReceiptValid(sessionId) : fs.existsSync(stateFile(sessionId));
 }
+/** The deployed gate already sent its pointer for this session (one pointer per session, not two). */
+function deployedGatePointed(sessionId) {
+  try {
+    const key = crypto.createHash("sha256").update(String(sessionId)).digest("hex");
+    return fs.existsSync(path.join(os.homedir(), ".claude", "state", `backs_pointer_${key}.json`));
+  } catch { return false; }
+}
+/** Canonical path: the session is grounded, or the deployed gate owns the pointer for it. */
+function canonicalFloorSettled(sessionId) {
+  return hasCanonicalManifest() && (stateExists(sessionId) || deployedGatePointed(sessionId));
+}
 
 
 /** CO-readable grounding evidence (shared seam with conscientious_objector).
@@ -541,6 +552,16 @@ function maySkipDelivery(event, source) {
 
 function deliverFloor(cursorProtocol, sessionId, event, options = {}, source = "") {
   try {
+    // Canonical path: floorContext() is always pending, so the repeat-delivery
+    // skip below can never fire. A grounded session, or one the deployed gate
+    // already pointed at, gets nothing from this gate on any event.
+    if (typeof options.deliverContext !== "function" && maySkipDelivery(event, source)
+        && canonicalFloorSettled(sessionId)) {
+      if (isSessionStartEvent(event)) {
+        process.stderr.write("aios_gate: canonical foundation already settled for this session; allowing" + os.EOL);
+      }
+      return {decision: "allow", delivered: false};
+    }
     const floor = floorContext();
     const contextHash = crypto.createHash("sha256").update(floor.context, "utf8").digest("hex");
     // Only a hook that prints its own output may skip. A host that rebuilds a

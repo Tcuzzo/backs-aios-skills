@@ -152,6 +152,20 @@ def _state_exists(session_id: str) -> bool:
     return os.path.isfile(_state_file(session_id))
 
 
+def _deployed_gate_pointed(session_id: str) -> bool:
+    """The deployed gate already sent its pointer for this session (one pointer per session, not two)."""
+    try:
+        key = hashlib.sha256(str(session_id).encode()).hexdigest()
+        return os.path.isfile(os.path.join(os.path.expanduser('~'), '.claude', 'state', f'backs_pointer_{key}.json'))
+    except OSError:
+        return False
+
+
+def _canonical_floor_settled(session_id: str) -> bool:
+    """Canonical path: the session is grounded, or the deployed gate owns the pointer for it."""
+    return _has_canonical_manifest() and (_state_exists(session_id) or _deployed_gate_pointed(session_id))
+
+
 def _session_id(payload: dict, cli_arg: str | None = None) -> str:
     if cli_arg is not None:
         sid = str(cli_arg).strip()
@@ -584,6 +598,13 @@ def _may_skip_delivery(event: str, source: str) -> bool:
 def _deliver_floor(cursor_protocol: bool, session_id: str, event: str, source: str = '') -> None:
     """Deliver actual bodies, then record loading separately from Skill events."""
     try:
+        # Canonical path: _floor_context() is always pending, so the repeat-delivery
+        # skip below can never fire. A grounded session, or one the deployed gate
+        # already pointed at, gets nothing from this gate on any event.
+        if _may_skip_delivery(event, source) and _canonical_floor_settled(session_id):
+            if event in {'SessionStart', 'sessionStart'}:
+                print('aios_gate: canonical foundation already settled for this session; allowing', file=sys.stderr)
+            return
         context, bodies = _floor_context()
         pending = _has_canonical_manifest()
         context_hash = hashlib.sha256(context.encode('utf-8')).hexdigest()
