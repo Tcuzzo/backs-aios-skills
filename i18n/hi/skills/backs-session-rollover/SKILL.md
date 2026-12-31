@@ -1,6 +1,7 @@
 ---
 name: backs-session-rollover
 description: "125000 सक्रिय संदर्भ टोकन पर सत्र बदलें और सत्यापित स्थिति के साथ वही BACKS कार्य जारी रखें।"
+license: MIT
 ---
 
 # BACKS सत्र हस्तांतरण

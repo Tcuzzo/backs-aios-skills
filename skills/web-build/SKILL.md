@@ -1,6 +1,7 @@
 ---
 name: web-build
 description: Use when building or extending a web app, site, or API with clean structure, real browser proof, accessibility, and a defended supply chain.
+license: MIT
 ---
 
 # Web Build Command

@@ -1,6 +1,7 @@
 ---
 name: elite-build
 description: Use when building, fixing, or uplifting a capability through intent, red proof, implementation, sniper tests, blind grade, and live delivery.
+license: MIT
 ---
 
 # Elite Build Command

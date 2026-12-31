@@ -1,6 +1,7 @@
 ---
 name: backs-session-rollover
 description: "Transfira sessões ao atingir 125000 tokens de contexto ativo e continue a mesma tarefa do BACKS com estado verificado."
+license: MIT
 ---
 
 # Transferência de sessão BACKS

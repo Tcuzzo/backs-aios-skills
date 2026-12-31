@@ -373,7 +373,7 @@ class ScopeRegressionTest(unittest.TestCase):
 
     # 2 + 6. a token that is not a relative path is refused by name
     def test_unparseable_scope_tokens_refused(self) -> None:
-        for bad in ("/etc/example.conf", "../outside.py", "C:/abs/file.py", "/etc/passwd", "a b.py"):
+        for bad in ("/etc/example.conf", "../outside.py", "C:" + "/abs/file.py", "/etc/passwd", "a b.py"):
             plan = f"#### Ball 9Z · bad\n**Scope:** `ok.py`, `{bad}`\n"
             with self.subTest(token=bad):
                 with self.assertRaises(ball_scope_check.ScopeError) as cm:

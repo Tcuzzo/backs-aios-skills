@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
 # scrub-plugin-pack-literals
-# Closes the public-publish leak class for the plugin pack. Replaces
-# generic /opt, /mnt, and /home paths and private IP literals with
-# placeholders in every text file under skills/.
+# Closes the public-publish leak class across the entire plugin pack (code,
+# hooks, scripts, manifests, docs, skills, and i18n).
 #
 # Modes:
-#   --dry-run    list files that would change (default)
-#   --apply      rewrite files in place
-#   --hook       hook mode: exit 1 if any leak remains; never rewrites
+#   --dry-run    list files that would be rewritten or fail checks (default)
+#   --apply      rewrite safe path/IP literals in place; report non-auto findings
+#   --hook       hook mode: exit 1 if any leak, trademark, or license issue remains
 #
-# This script is itself a guard and is exempted from the hygiene path
-# scan via tests/test_public_hygiene.py::_GUARD_TESTS.
+# This script is itself a guard and is exempted from the hygiene scan via
+# tests/test_public_hygiene.py::_GUARD_TESTS.
 
 set -euo pipefail
 
@@ -20,6 +19,7 @@ if [[ "$SCRIPT_DIR" == */skills/scrub-plugin-pack-literals/scripts ]]; then
 else
   ROOT="$(cd "$SCRIPT_DIR/.." && pwd -P)"
 fi
+
 MODE="dry-run"
 case "${1:-}" in
   --apply) MODE="apply" ;;
@@ -28,71 +28,249 @@ case "${1:-}" in
   *) echo "usage: $0 [--apply|--hook|--dry-run]" >&2; exit 2 ;;
 esac
 
-# The path rules are generic. No private hostnames, user names, or machine
-# paths belong in a public guard script.
-RULES=(
+# Safe auto-scrub rules for generic machine paths and RFC1918 IPv4 literals.
+SCRUB_RULES=(
   's|/opt/[A-Za-z][A-Za-z0-9_.-]*/|[candidate-tree-root]/|g'
   's|/mnt/[A-Za-z][A-Za-z0-9_.-]*/|<placeholder-mount>/|g'
   's|/home/[A-Za-z][A-Za-z0-9_.-]*/|[operator-home]/|g'
+  's|/Users/[A-Za-z][A-Za-z0-9_.-]*/|[operator-home]/|g'
   's|192\.168\.[0-9]+\.[0-9]+|[private-ip]|g'
   's|10\.[0-9]+\.[0-9]+\.[0-9]+|[private-ip]|g'
   's#172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.[0-9]+#[private-ip]#g'
 )
 
-# Scan every tracked text-bearing file under skills/. Match the test's
-# _TEXT_EXT set so the scrubber pre-empts the test exactly where it looks.
-mapfile -t targets < <(
-  find "$ROOT/skills" -type f \
-    \( -name '*.md' -o -name '*.json' -o -name '*.yaml' -o -name '*.yml' \
-       -o -name '*.txt' -o -name '*.rst' \) | sort
-)
+# Policy patterns (never echo raw secret/email/MAC values on stdout/stderr).
+ALLOWED_IP_RE='\b(127\.0\.0\.1|0\.0\.0\.0|192\.0\.2\.[0-9]{1,3}|198\.51\.100\.[0-9]{1,3}|203\.0\.113\.[0-9]{1,3})\b'
+PRIVATE_IP_RE='\b(192\.168\.[0-9]{1,3}\.[0-9]{1,3}|10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]{1,3}\.[0-9]{1,3})\b'
+ABS_PATH_RE='(/opt/[A-Za-z][A-Za-z0-9_.-]*|/mnt/[A-Za-z0-9_][A-Za-z0-9_.-]*|/home/[A-Za-z][A-Za-z0-9_.-]*|/Users/[A-Za-z][A-Za-z0-9_.-]*)'
+PLACEHOLDER_TAIL_RE='<placeholder-mount>/[A-Za-z_]'
+URL_STRIP_SED='s~https?://[^][:space:]"'\''<>(){},;]+~~g'
+WIN_PATH_RE='(^|[^A-Za-z0-9])[A-Za-z]:[/\\]{1,2}[A-Za-z]'
+DOC_MAC_RE='(^|[^0-9A-Fa-f:-])00([:-])00\2[5][Ee]\200\253\2[0-9A-Fa-f]{2}([^0-9A-Fa-f:-]|$)'
+MAC_RE='(^|[^0-9A-Fa-f:-])([0-9A-Fa-f]{2}([-:]))([0-9A-Fa-f]{2}\3){4}[0-9A-Fa-f]{2}([^0-9A-Fa-f:-]|$)'
+EMAIL_RE='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+SECRET_RE='(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|glpat-[A-Za-z0-9_-]{16,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{12,}|Bearer[[:space:]]+[A-Za-z0-9._-]{16,}|eyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}|-----BEGIN [^-]{0,50}-----)'
+PRIVATE_ID_RE='\b(jarvisai|backs_deploy|backs_scratch|backs_coordination|dude_4080|console_4090|gaming_5070)\b'
+MODEL_ID_RE='\b(claude-[0-9][A-Za-z0-9.-]*|gpt-[45o][A-Za-z0-9.-]*|gemini-[0-9][A-Za-z0-9.-]*|qwen[0-9][A-Za-z0-9.-]*|llama-?[34][A-Za-z0-9.-]*)\b'
+TRADEMARK_RE="\brub""ik['’]?s?\b"
+ALLOWED_LICENSE_RE='^(MIT|Apache-2\.0|BSD-2-Clause|BSD-3-Clause|ISC)$'
+
+is_self_excluded() {
+  local rel="$1"
+  case "$rel" in
+    bin/scrub-plugin-pack-literals|tests/test_public_hygiene.py|tests/test_public_hygiene_r2.py|tests/test_provider_public_safety.py|tests/test_pack_sync_privacy.py)
+      return 0 ;;
+    *)
+      return 1 ;;
+  esac
+}
+
+is_scannable_rel() {
+  local rel="$1"
+  case "$rel" in
+    *.md|*.py|*.js|*.mjs|*.ts|*.tsx|*.sh|*.bash|*.ps1|*.json|*.yaml|*.yml|*.toml|*.cfg|*.ini|*.txt|*.rst|*.cff|*.html|*.css|*.svg)
+      return 0 ;;
+    bin/*)
+      return 0 ;;
+    *)
+      return 1 ;;
+  esac
+}
+
+skip_model_id_file() {
+  local rel="$1"
+  case "$rel" in
+    NOTICE.md|THIRD_PARTY_NOTICES.md|config/typed_decision_install.json|provider/profiles/*)
+      return 0 ;;
+    *)
+      return 1 ;;
+  esac
+}
+
+is_binary_file() {
+  local f="$1"
+  # Exit 0 (binary) when file contains any NUL byte; exit 1 (text) otherwise.
+  ! tr -d '\0' < "$f" | cmp -s - "$f"
+}
+
+is_allowed_email() {
+  local addr="${1,,}"
+  [[ "$addr" == "noreply@github.com" ]] && return 0
+  local domain="${addr##*@}"
+  case "$domain" in
+    users.noreply.github.com|noreply.github.com|example.com|example.org|backs.local|ollama.com|*.invalid)
+      return 0 ;;
+    *)
+      return 1 ;;
+  esac
+}
+
+has_disallowed_email() {
+  local f="$1"
+  local addr
+  while IFS= read -r addr; do
+    [[ -n "$addr" ]] || continue
+    if ! is_allowed_email "$addr"; then
+      return 0
+    fi
+  done < <(grep -Eio "$EMAIL_RE" "$f" || true)
+  return 1
+}
+
+collect_targets() {
+  local toplevel=""
+  toplevel="$(git -C "$ROOT" rev-parse --show-toplevel 2>/dev/null || true)"
+  if [[ -n "$toplevel" && "$(cd "$toplevel" && pwd -P)" == "$ROOT" ]]; then
+    git -C "$ROOT" ls-files | sort
+  else
+    (
+      cd "$ROOT"
+      find . -type f \
+        -not -path './.git/*' \
+        -not -path './sandbox/*' \
+        -not -path './node_modules/*' \
+        -not -path './vendor/*' \
+        -not -path '*/__pycache__/*' \
+        -not -path './.pytest_cache/*' \
+        -not -path '*/.ruff_cache/*' \
+        -not -path '*/.mypy_cache/*' \
+        -not -path '*/.cache/*' \
+        -not -path '*/.venv/*' \
+        | sed 's|^\./||' | sort
+    )
+  fi
+}
+
+check_skill_license() {
+  local f="$1" rel="$2"
+  [[ "$rel" == "SKILL.md" || "$rel" == */SKILL.md ]] || return 0
+  local lic
+  lic="$(awk '
+    { sub(/\r$/, "") }
+    NR==1 && $0 ~ /^---[[:space:]]*$/ { in_fm=1; next }
+    in_fm && $0 ~ /^---[[:space:]]*$/ { closed=1; exit }
+    in_fm && /^license:[[:space:]]*/ {
+      sub(/^license:[[:space:]]*/, "")
+      gsub(/^["'\'']|["'\'']$/, "")
+      val=$0
+    }
+    END { if (closed && val != "") print val }
+  ' "$f")"
+  if [[ -z "$lic" ]]; then
+    printf '  POLICY[LICENSE_UNDECLARED]: %s\n' "$rel"
+    return 1
+  fi
+  if ! printf '%s\n' "$lic" | grep -E "$ALLOWED_LICENSE_RE" >/dev/null; then
+    printf '  POLICY[LICENSE_NOT_ALLOWLISTED]: %s\n' "$rel"
+    return 1
+  fi
+  return 0
+}
+
+check_policy_classes() {
+  local f="$1" rel="$2"
+  local failed=0
+
+  if sed -E "$URL_STRIP_SED" "$f" | grep -E "$ABS_PATH_RE" >/dev/null || grep -Eq "$PLACEHOLDER_TAIL_RE" "$f"; then
+    printf '  POLICY[ABS_OR_LAYOUT_PATH]: %s\n' "$rel"
+    failed=1
+  fi
+  if sed -E "s~$ALLOWED_IP_RE~~g" "$f" | grep -E "$PRIVATE_IP_RE" >/dev/null; then
+    printf '  POLICY[PRIVATE_IP]: %s\n' "$rel"
+    failed=1
+  fi
+  if sed -E "$URL_STRIP_SED; s~\\bHK(CU|LM|CR|U|CC):\\\\~~g" "$f" | grep -E "$WIN_PATH_RE" >/dev/null; then
+    printf '  POLICY[WINDOWS_PATH]: %s\n' "$rel"
+    failed=1
+  fi
+  if sed -E -e "s~$DOC_MAC_RE~\1\3~g" -e "s~$DOC_MAC_RE~\1\3~g" "$f" | grep -E "$MAC_RE" >/dev/null; then
+    printf '  POLICY[NON_RFC7042_MAC]: %s\n' "$rel"
+    failed=1
+  fi
+  if has_disallowed_email "$f"; then
+    printf '  POLICY[DISALLOWED_EMAIL]: %s\n' "$rel"
+    failed=1
+  fi
+  if grep -Eq "$SECRET_RE" "$f"; then
+    printf '  POLICY[SECRET_LITERAL]: %s\n' "$rel"
+    failed=1
+  fi
+  if grep -Eiq "$PRIVATE_ID_RE" "$f"; then
+    printf '  POLICY[PRIVATE_IDENTIFIER]: %s\n' "$rel"
+    failed=1
+  fi
+  if ! skip_model_id_file "$rel"; then
+    if sed -E "$URL_STRIP_SED" "$f" | grep -Ei "$MODEL_ID_RE" >/dev/null; then
+      printf '  POLICY[MODEL_VERSION_ID]: %s\n' "$rel"
+      failed=1
+    fi
+  fi
+  if grep -Eiq "$TRADEMARK_RE" "$f"; then
+    printf '  POLICY[TRADEMARK_MISUSE]: %s\n' "$rel"
+    failed=1
+  fi
+  if ! check_skill_license "$f" "$rel"; then
+    failed=1
+  fi
+  return "$failed"
+}
+
+mapfile -t targets < <(collect_targets)
 
 total_files=0
 changed_files=0
-leaked_files=0
+policy_files=0
 
-for f in "${targets[@]}"; do
+for rel in "${targets[@]}"; do
+  is_self_excluded "$rel" && continue
+  is_scannable_rel "$rel" || continue
+  f="$ROOT/$rel"
+  [[ -f "$f" && ! -L "$f" ]] || continue
+  is_binary_file "$f" && continue
   total_files=$((total_files + 1))
-  orig="$(cat "$f")"
-  scrubbed="$orig"
-  for rule in "${RULES[@]}"; do
-    scrubbed="$(printf '%s' "$scrubbed" | sed -E "$rule")"
-  done
-  if [[ "$orig" != "$scrubbed" ]]; then
-    changed_files=$((changed_files + 1))
-    case "$MODE" in
-      apply)
+
+  if [[ "$MODE" != "hook" ]]; then
+    orig="$(cat "$f")"
+    scrubbed="$orig"
+    for rule in "${SCRUB_RULES[@]}"; do
+      scrubbed="$(printf '%s' "$scrubbed" | sed -E "$rule")"
+    done
+    if [[ "$orig" != "$scrubbed" ]]; then
+      changed_files=$((changed_files + 1))
+      if [[ "$MODE" == "apply" ]]; then
         printf '%s\n' "$scrubbed" > "$f"
-        echo "  SCRUBBED: ${f#$ROOT/}"
-        ;;
-      dry-run)
-        echo "  WOULD SCRUB: ${f#$ROOT/}"
-        ;;
-      hook)
-        leaked_files=$((leaked_files + 1))
-        echo "  LEAK: ${f#$ROOT/}"
-        ;;
-    esac
+        echo "  SCRUBBED: $rel"
+      else
+        echo "  WOULD SCRUB: $rel"
+      fi
+    fi
+  fi
+
+  if ! check_policy_classes "$f" "$rel"; then
+    policy_files=$((policy_files + 1))
   fi
 done
 
 case "$MODE" in
   dry-run)
     echo ""
-    echo "dry-run summary: $changed_files / $total_files files would change"
-    echo "rerun with --apply to rewrite in place"
+    echo "dry-run summary: $changed_files auto-scrubbable / $policy_files policy-flagged / $total_files scanned"
+    echo "rerun with --apply to rewrite safe path/IP literals in place"
     ;;
   apply)
     echo ""
-    echo "applied summary: $changed_files / $total_files files scrubbed"
-    ;;
-  hook)
-    if (( leaked_files > 0 )); then
-      echo ""
-      echo "hook FAIL: $leaked_files file(s) still carry pre-publish literals"
-      echo "fix by scrubbing with: bash bin/scrub-plugin-pack-literals --apply"
+    echo "applied summary: $changed_files scrubbed / $policy_files policy-flagged / $total_files scanned"
+    if (( policy_files > 0 )); then
+      echo "manual remediation required for non-auto-scrubbable policy findings"
       exit 1
     fi
-    echo "hook PASS: no pre-publish literals in tracked skills/*.md"
+    ;;
+  hook)
+    if (( policy_files > 0 )); then
+      echo ""
+      echo "hook FAIL: $policy_files file(s) failed public hygiene policy checks"
+      exit 1
+    fi
+    echo "hook PASS: $total_files tracked file(s) passed public hygiene checks"
     ;;
 esac

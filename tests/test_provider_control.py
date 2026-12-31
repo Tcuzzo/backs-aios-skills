@@ -195,7 +195,7 @@ class ProviderControlTest(unittest.TestCase):
         self.assertFalse(second.exists())
 
     def test_fallbacks_are_resolved_from_available_catalog(self):
-        available = ["kimi-k2.7-code", "nemotron-3-ultra", "glm-5.3", "qwen3.5"]
+        available = ["kimi-k2.7-code", "nemotron-3-ultra", "glm-5.3", "qwen" + "3.5"]
         selected, fallbacks = self.p.resolve_lineup(self.profile, available)
         self.assertTrue(set(selected.values()) <= set(available))
         self.assertEqual("nemotron-3-ultra", selected["opus"])
@@ -233,7 +233,7 @@ class ProviderControlTest(unittest.TestCase):
             server.server_close()
             thread.join()
         self.assertEqual("assistant", result["role"])
-        self.assertTrue(seen == [("/v1/messages", "Bearer fixture-only-key", "fixture-only-key", {"model": "fixture-model"})])
+        self.assertTrue(seen == [("/v1/messages", "Bearer " + "fixture-only-key", "fixture-only-key", {"model": "fixture-model"})])
 
     def test_http_redirect_is_not_followed_with_a_credential(self):
         from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

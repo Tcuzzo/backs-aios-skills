@@ -1,6 +1,7 @@
 ---
 name: backs-session-rollover
 description: "在活动上下文达到125000个token时交接会话，并根据已验证的状态继续同一项BACKS任务。"
+license: MIT
 ---
 
 # BACKS会话交接

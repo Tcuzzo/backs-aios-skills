@@ -1,6 +1,7 @@
 ---
 name: secure-delivery
 description: Use when shipping anything a customer or another machine will run and the delivery must defend secrets, egress, taint, and sandbox boundaries.
+license: MIT
 ---
 
 # Secure Delivery Command

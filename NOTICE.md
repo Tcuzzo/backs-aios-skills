@@ -2,13 +2,13 @@
 
 ## Authorship
 
-BACKS AIOS Skills was composed and engineered by Tcuzzo (BACKS AIOS).
+BACKS AIOS Skills was composed and engineered by Truitt J. Cousin (Tcuzzo / BACKS AIOS).
 The selection, composition, hard rules, and harness design in this pack are the
 author's own work. Language models were used as tools during construction; they
 are not authors, and no model holds authorship credit anywhere in this pack.
 
-This pack is licensed under the MIT License (Copyright (c) 2026 Tcuzzo
-(BACKS AIOS)). See LICENSE.
+This pack is licensed under the MIT License (Copyright (c) 2026 Truitt J. Cousin
+(Tcuzzo / BACKS AIOS)). See LICENSE.
 
 ## Scaffold credits (verified)
 

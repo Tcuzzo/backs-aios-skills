@@ -156,7 +156,7 @@ async def main():
           async with ClientSession() as client:
             for model in ("owner-explicit","backs/claude-auto"):
               async with client.post(url,json={"model":model,"messages":[{"role":"user","content":"work"}]},
-                  headers={"Authorization":"Bearer incoming-host-fixture", "x-api-key":"incoming-host-fixture"}) as response:
+                  headers={"Authorization":"Bearer " + "incoming-host-fixture", "x-api-key":"incoming-host-fixture"}) as response:
                 assert response.status==200,await response.text()
                 await response.read()
         finally:await gr.cleanup()

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backs-aios.example.org/schemas/hook-event.schema.json",
+  "title": "BACKS AIOS Portable Hook Event Envelope",
+  "description": "Cross-host lifecycle hook contract for SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, and Stop.",
+  "type": "object",
+  "required": ["schema_version", "event", "host", "session_id", "timestamp"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "backs.hook.event.v1"
+    },
+    "event": {
+      "type": "string",
+      "enum": ["SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "Stop"]
+    },
+    "host": {
+      "type": "string",
+      "enum": ["claude", "codex", "cursor", "opencode", "antigravity", "vscode", "generic"]
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tool_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tool_input": {
+      "type": "object"
+    },
+    "tool_result_ok": {
+      "type": "boolean"
+    },
+    "additional_context_limit": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 262144,
+      "default": 32768
+    },
+    "timeout_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 120
+    },
+    "kill_switch": {
+      "type": "string",
+      "enum": ["on", "off"],
+      "default": "on"
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["allow", "warn", "deny"]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

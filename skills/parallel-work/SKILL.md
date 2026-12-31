@@ -1,6 +1,7 @@
 ---
 name: parallel-work
 description: Use when decomposing independent work across agents with one write spine, isolated ownership, and per-lane verification.
+license: MIT
 ---
 
 # Parallel Work Command

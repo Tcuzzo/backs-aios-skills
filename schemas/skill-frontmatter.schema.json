@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backs-aios.example.org/schemas/skill-frontmatter.schema.json",
+  "title": "BACKS AIOS Portable Skill Frontmatter",
+  "description": "Validates SKILL.md YAML frontmatter for public MIT-compatible skills.",
+  "type": "object",
+  "required": ["name", "description", "license"],
+  "additionalProperties": true,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "not": {
+        "pattern": "[<>]"
+      }
+    },
+    "license": {
+      "type": "string",
+      "enum": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"]
+    },
+    "effort": {
+      "type": "string",
+      "enum": ["free", "light", "heavy"]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "convention_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["harnessing", "pre-post-hooking", "code-mode", "codemod"]
+      },
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "preferred_model": false,
+    "model": false,
+    "default_model": false
+  }
+}

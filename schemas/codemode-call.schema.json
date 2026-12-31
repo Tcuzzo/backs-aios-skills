@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backs-aios.example.org/schemas/codemode-call.schema.json",
+  "title": "BACKS AIOS Portable Code Mode Envelope",
+  "description": "Typed read-execute invocation and response envelope with bounded token budgeting and credential references.",
+  "type": "object",
+  "required": ["schema_version", "call_id", "operation", "max_tokens", "ok"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "backs.codemode.call.v1"
+    },
+    "call_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "operation": {
+      "type": "string",
+      "enum": ["read", "execute", "index", "pack_budget", "slice"]
+    },
+    "max_tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200000
+    },
+    "measured_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "spec_file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "credential_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:/-]+$"
+    },
+    "timeout_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 300
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "error": {
+      "type": ["string", "null"]
+    },
+    "artifact_pointer": {
+      "type": ["string", "null"]
+    },
+    "summary": {
+      "type": "object"
+    }
+  }
+}

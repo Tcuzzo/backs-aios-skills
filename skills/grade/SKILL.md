@@ -1,6 +1,7 @@
 ---
 name: grade
 description: Use when adversarially grading a change for red proof, real behavior, non-author independence, and live capability before shipping.
+license: MIT
 ---
 
 # Grade Command

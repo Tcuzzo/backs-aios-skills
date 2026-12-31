@@ -1,6 +1,7 @@
 ---
 name: backs-session-rollover
 description: "Sitzungen bei 125000 aktiven Kontext-Tokens automatisch übergeben und dieselbe BACKS-Aufgabe mit geprüften Zustandsdaten fortsetzen."
+license: MIT
 ---
 
 # BACKS-Sitzungswechsel

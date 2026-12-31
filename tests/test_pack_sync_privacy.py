@@ -101,7 +101,7 @@ class PackSyncPrivacyTest(unittest.TestCase):
         curated = self.root / "public-bridges" / "public-safe"
         curated.mkdir()
         curated.joinpath("SKILL.md").write_text(
-            "---\nname: public-safe\ndescription: Generic public skill\n---\n"
+            "---\nname: public-safe\ndescription: Generic public skill\nlicense: MIT\n---\n"
             "# Public body\nThis is public authored content.\n", encoding="utf-8"
         )
         result = self.run_bridge("--bridge", "public-safe")
@@ -114,7 +114,7 @@ class PackSyncPrivacyTest(unittest.TestCase):
         curated = self.root / "public-bridges" / "public-safe"
         curated.mkdir()
         curated.joinpath("SKILL.md").write_text(
-            "---\nname: public-safe\ndescription: Generic public skill\n---\n"
+            "---\nname: public-safe\ndescription: Generic public skill\nlicense: MIT\n---\n"
             "private path /" + "home/fixture/secret\n", encoding="utf-8"
         )
         result = self.run_bridge("--bridge", "public-safe")
@@ -126,7 +126,7 @@ class PackSyncPrivacyTest(unittest.TestCase):
         curated = self.root / "public-bridges" / "public-safe"
         curated.mkdir()
         curated.joinpath("SKILL.md").write_text(
-            '---\nname: "public-safe"\ndescription: Generic public skill\n---\n# Public body\n',
+            '---\nname: "public-safe"\ndescription: Generic public skill\nlicense: MIT\n---\n# Public body\n',
             encoding="utf-8",
         )
         result = self.run_bridge("--bridge", "public-safe")
@@ -137,7 +137,7 @@ class PackSyncPrivacyTest(unittest.TestCase):
         curated.mkdir()
         for literal in ("C:/Users/fixture/private", r"C:\Users\fixture\private"):
             curated.joinpath("SKILL.md").write_text(
-                "---\nname: public-safe\ndescription: Generic public skill\n---\n"
+                "---\nname: public-safe\ndescription: Generic public skill\nlicense: MIT\n---\n"
                 + literal + "\n", encoding="utf-8"
             )
             result = self.run_bridge("--bridge", "public-safe")
@@ -155,7 +155,7 @@ class PackSyncPrivacyTest(unittest.TestCase):
         curated = self.root / "public-bridges" / "public-safe"
         curated.mkdir()
         curated.joinpath("SKILL.md").write_text(
-            "---\nname: public-safe\ndescription: Generic public skill\n---\n# Public body\n",
+            "---\nname: public-safe\ndescription: Generic public skill\nlicense: MIT\n---\n# Public body\n",
             encoding="utf-8",
         )
         result = subprocess.run(
@@ -164,6 +164,18 @@ class PackSyncPrivacyTest(unittest.TestCase):
         )
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertTrue((self.root / "skills" / "public-safe" / "SKILL.md").is_file())
+
+
+    def test_public_bridge_without_allowlisted_license_is_rejected(self) -> None:
+        curated = self.root / "public-bridges" / "public-safe"
+        curated.mkdir()
+        curated.joinpath("SKILL.md").write_text(
+            "---\nname: public-safe\ndescription: Generic public skill\n---\n# Public body\n",
+            encoding="utf-8",
+        )
+        result = self.run_bridge("--bridge", "public-safe")
+        self.assertNotEqual(0, result.returncode)
+        self.assertFalse((self.root / "skills" / "public-safe").exists())
 
     def test_private_runtime_seat_is_absent_from_public_source(self) -> None:
         self.assertFalse((ROOT / "skills" / "hive-clone-boot").exists())

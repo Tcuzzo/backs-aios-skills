@@ -4,6 +4,7 @@ description: Configure Claude, Ollama, MiniMax, or Needle/Kev Automatic routing 
 argument-hint: "[claude|ollama|minimax|needle|kev|jev|fleet|status|models [ollama|minimax|needle]|doctor [ollama|minimax|needle]|update]"
 disable-model-invocation: true
 allowed-tools: Bash
+license: MIT
 ---
 
 Validate arguments against this exact grammar before running anything:

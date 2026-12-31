@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backs-aios.example.org/schemas/codemod-spec.schema.json",
+  "title": "BACKS AIOS Portable CodeMod Specification",
+  "description": "Language-agnostic AST transformation specification enforcing preview-fixture-apply safety.",
+  "type": "object",
+  "required": ["schema_version", "engine", "operation", "mode", "paths"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "backs.codemod.spec.v1"
+    },
+    "engine": {
+      "type": "string",
+      "enum": ["libcst", "typescript_compiler"]
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "rename_function",
+        "rename_kwarg",
+        "replace_import",
+        "rename_import_path",
+        "rename_jsx_prop",
+        "rename_identifier",
+        "rule_sweep"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["engines", "preview", "fixture", "apply"]
+    },
+    "paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "params": {
+      "type": "object"
+    },
+    "fixture_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rule_pack": {
+      "type": "string",
+      "minLength": 1
+    },
+    "refuse_outside_sandbox": {
+      "type": "boolean",
+      "const": true
+    },
+    "estimated_tokens_saved": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

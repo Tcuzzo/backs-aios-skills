@@ -1,6 +1,7 @@
 ---
 name: backs-session-rollover
 description: Install, repair, and operate automatic context compaction and fresh-session handoff in BACKS build loops. Use for Claude Code, Codex, Hydra, or other frontier coder sessions approaching 125000 active context tokens; prolonged sessions; lost intent after compaction; stale memory; or repeated manual restarts. Preserve the original task and corrections, checkpoint verified work, replace the provider session, and resume the same unfinished step through the existing supervisor.
+license: MIT
 ---
 
 # BACKS Session Rollover

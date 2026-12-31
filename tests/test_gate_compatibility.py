@@ -72,7 +72,7 @@ class GateCompatibilityTest(unittest.TestCase):
     def test_claude_and_cursor_protocols_load_grounding_then_allow(self) -> None:
         for gate in GATES:
             for protocol, session, pre_event, post_event, shell_name in (
-                ("claude", "claude-1", "PreToolUse", "PostToolUse", "Bash"),
+                ("claude", "claude-sess-1", "PreToolUse", "PostToolUse", "Bash"),
                 ("cursor", "cursor-1", "preToolUse", "postToolUse", "Shell"),
             ):
                 with self.subTest(gate=gate[1], protocol=protocol):

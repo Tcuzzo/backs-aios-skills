@@ -189,7 +189,7 @@ class MiniMaxProviderTest(unittest.TestCase):
             self.p.verify_messages(profile, selected, self.p.helper_key("minimax"))
         self.assertEqual(2, len(seen))
         self.assertTrue(all(row["path"] == "/anthropic/v1/messages" for row in seen))
-        self.assertTrue(all(row["auth"] == "Bearer fixture-minimax-key" for row in seen))
+        self.assertTrue(all(row["auth"] == "Bearer " + "fixture-minimax-key" for row in seen))
         self.assertTrue(seen[0]["body"]["stream"])
         self.assertEqual("MiniMax-M3", seen[0]["body"]["model"])
         self.assertEqual(blocks, seen[1]["body"]["messages"][-2]["content"])

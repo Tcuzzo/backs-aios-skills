@@ -1,6 +1,7 @@
 ---
 name: bughunt
 description: Use when running a bounded parallel bug hunt that maps seams, verifies findings adversarially, and closes whole flaw classes.
+license: MIT
 ---
 
 # Bughunt Command

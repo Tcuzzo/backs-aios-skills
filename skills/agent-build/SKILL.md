@@ -1,6 +1,7 @@
 ---
 name: agent-build
 description: Use when building an agent, bot, worker, or autonomous service with deterministic primitives, typed IO, and bounded loops.
+license: MIT
 ---
 
 # Agent Build Command

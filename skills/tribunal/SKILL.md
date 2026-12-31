@@ -1,6 +1,7 @@
 ---
 name: tribunal
 description: Use when convening an author-blind, capability-resolved tribunal on a change and looping on every blocking finding until all jurors pass.
+license: MIT
 ---
 
 # Tribunal Command
